@@ -2373,7 +2373,7 @@ function renderOverview() {
     if (p != null && cutoff != null) {
       const pct = Math.round(p * 100);
       if (p < ML_VALUE_HIT) {
-        priceChip = ` <span class="chip strong" title="Implied win ${pct}% is under the ${Math.round(ML_VALUE_HIT * 100)}% break-even (about ${fmtMoneyline(cutoff)}). Price is long enough if that hit rate holds.">Value</span>`;
+        priceChip = ` <span class="chip value" title="Implied win ${pct}% is under the ${Math.round(ML_VALUE_HIT * 100)}% break-even (about ${fmtMoneyline(cutoff)}). Price is long enough if that hit rate holds.">Value</span>`;
       } else {
         priceChip = ` <span class="chip even" title="Implied win ${pct}% is at or above the ${Math.round(ML_VALUE_HIT * 100)}% break-even (about ${fmtMoneyline(cutoff)}). Too short unless the pick wins more often than that.">Chalk</span>`;
       }

@@ -253,6 +253,13 @@ tr.big-edge td { background: rgba(56, 189, 248, .08); }
 .overview-table .sub { display: block; color: var(--muted); font-size: .74rem; margin-top: 1px; }
 .overview-table .result-chips { margin-top: 4px; }
 .overview-table .sub.pick { color: var(--accent); }
+.overview-table .sub.pick .chip.value {
+  background: rgba(74, 222, 128, .22);
+  color: var(--good);
+}
+.overview-table .sub.pick .chip.even {
+  color: var(--muted);
+}
 .overview-table .result-chips .chip { margin: 2px 0 0 2px; }
 .overview-table tr.clickable { cursor: pointer; }
 .overview-table tr.clickable:hover td { background: rgba(56, 189, 248, .06); }
