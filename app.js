@@ -151,6 +151,14 @@ const SPREAD_SLOPES = [
 // Moneyline "Value" tag: price is longer than break-even for this hit rate (66% ≈ -194).
 // Matches mid-season / season opp-adj SU so far; chalky favorites (e.g. -335) stay unmarked as Value.
 const ML_VALUE_HIT = 0.66;
+// 2017–2025 opp-adjusted moneyline picks (overview backtest), 1 unit risked each.
+// Value = pick ML implied win chance under ML_VALUE_HIT; Chalk = at or above.
+const ML_VALUE_HISTORY = {
+  early: { label: 'Weeks 2–4', value: { hit: 44, n: 269, units: -18.9 }, chalk: { hit: 73, n: 154, units: -6.0 } },
+  mid: { label: 'Weeks 5–8', value: { hit: 45, n: 295, units: -38.1 }, chalk: { hit: 76, n: 224, units: -3.8 } },
+  late: { label: 'Weeks 9+', value: { hit: 51, n: 623, units: -31.7 }, chalk: { hit: 77, n: 667, units: -9.0 } },
+  all: { value: { hit: 48, n: 1187, units: -88.6 }, chalk: { hit: 76, n: 1045, units: -18.8 } },
+};
 
 // Weekly overview columns. firstHigh = true means the first click lists the biggest values first;
 // short is the label used on phones.
@@ -2170,7 +2178,15 @@ function scoreOverviewGame(game, snap) {
     ? overviewVersion(game, line, compositeSides(away, home, snap.offense_adj, snap.defense_adj), 'adj', snap.week)
     : null;
   const flags = weatherFlags(gameWeather(game, snap.week), gameVenue(game));
-  return { week: snap.week, raw, qb, adj, line, ou: ouResult(game, line), weatherAlert: flags.wind || flags.rain };
+  const adjMl = adj?.pickTeam
+    ? (adj.pickTeam === home ? line.home_moneyline : line.away_moneyline)
+    : null;
+  const adjImplied = impliedProb(adjMl);
+  const adjPrice = adjImplied == null ? null : adjImplied < ML_VALUE_HIT ? 'value' : 'chalk';
+  return {
+    week: snap.week, raw, qb, adj, line, ou: ouResult(game, line),
+    weatherAlert: flags.wind || flags.rain, adjPrice,
+  };
 }
 
 /**
@@ -2242,6 +2258,11 @@ function seasonTallyHtml() {
 
   const hasQb = scored.some((r) => r.qb);
   const hasAdj = scored.some((r) => r.adj);
+  const priceRec = (rows, price) => formatRecord(
+    rows.filter((r) => r.adjPrice === price).map((r) => r.adj?.won).filter(Boolean),
+    'W', 'L', { rateLabel: 'hit' },
+  );
+  const hist = ML_VALUE_HISTORY;
   const bandTable = hasAdj ? `
       <h4>Opponent-adjusted by stretch</h4>
       <p class="explain">Straight-up record once opponent-adjusted stats exist (they start after ${SOS_MIN_WEEKS} weeks).
@@ -2259,7 +2280,29 @@ function seasonTallyHtml() {
               <td class="num">${n}</td></tr>`;
           }).join('')}
         </tbody>
-      </table></div>` : '';
+      </table></div>
+      <h4>Opponent-adjusted Value vs Chalk</h4>
+      <p class="explain">Same moneyline picks, split by the Value chip (implied win under
+        ${Math.round(ML_VALUE_HIT * 100)}%, longer than about ${esc(fmtMoneyline(breakEvenMoneyline(ML_VALUE_HIT)))}).
+        High overall hit rates are mostly chalky favorites.</p>
+      <div class="table-scroll"><table class="season-table">
+        <thead><tr><th>Stretch</th><th class="num">Value (this season)</th><th class="num">Chalk (this season)</th></tr></thead>
+        <tbody>
+          ${BANDS.map((band) => {
+            const rows = bandRows(band).filter((r) => r.adj?.won);
+            if (!rows.length) return '';
+            return `<tr><td>${esc(band.label)}</td>
+              <td class="num">${esc(priceRec(rows, 'value') || '—')}</td>
+              <td class="num">${esc(priceRec(rows, 'chalk') || '—')}</td></tr>`;
+          }).join('')}
+        </tbody>
+      </table></div>
+      <p class="explain"><strong>2017–2025 backtest</strong> (opp-adj ML, 1 unit each):
+        Value ${hist.all.value.hit}% (${hist.all.value.n} games, ${hist.all.value.units} u);
+        Chalk ${hist.all.chalk.hit}% (${hist.all.chalk.n} games, ${hist.all.chalk.units} u).
+        By stretch — Value hit ${hist.early.value.hit}% / ${hist.mid.value.hit}% / ${hist.late.value.hit}%
+        (weeks 2–4 / 5–8 / 9+); Chalk ${hist.early.chalk.hit}% / ${hist.mid.chalk.hit}% / ${hist.late.chalk.hit}%.
+        Value lost money in every stretch.</p>` : '';
 
   return `
     <div class="season-tally">
