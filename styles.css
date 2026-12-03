@@ -242,6 +242,7 @@ tr.big-edge td { background: rgba(56, 189, 248, .08); }
 /* ---------- Season tally (weekly overview) ---------- */
 .season-tally { margin: 12px 0; padding: 12px; border-radius: 10px; background: var(--panel2); }
 .season-tally h3 { margin: 0 0 4px; font-size: 1rem; }
+.season-tally h4 { margin: 14px 0 4px; font-size: .92rem; }
 .season-tally .explain { margin: 0 0 8px; font-size: .8rem; }
 .season-table { width: auto; min-width: 280px; font-size: .88rem; }
 .season-table th, .season-table td { padding: 5px 10px; }

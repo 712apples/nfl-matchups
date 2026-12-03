@@ -2141,7 +2141,7 @@ function qbOffenseTableFor(snap) {
  * Score one finished or upcoming game the same way the weekly overview does.
  * @param {object} game - Game from a snapshot.
  * @param {object} snap - The week's snapshot (composites must be from that week).
- * @returns {{raw: object|null, qb: object|null, adj: object|null, line: object, ou: string|null, weatherAlert: boolean}}
+ * @returns {{week: number, raw: object|null, qb: object|null, adj: object|null, line: object, ou: string|null, weatherAlert: boolean}}
  */
 function scoreOverviewGame(game, snap) {
   const { away_team: away, home_team: home } = game;
@@ -2156,7 +2156,7 @@ function scoreOverviewGame(game, snap) {
     ? overviewVersion(game, line, compositeSides(away, home, snap.offense_adj, snap.defense_adj), 'adj', snap.week)
     : null;
   const flags = weatherFlags(gameWeather(game, snap.week), gameVenue(game));
-  return { raw, qb, adj, line, ou: ouResult(game, line), weatherAlert: flags.wind || flags.rain };
+  return { week: snap.week, raw, qb, adj, line, ou: ouResult(game, line), weatherAlert: flags.wind || flags.rain };
 }
 
 /**
@@ -2208,8 +2208,8 @@ function seasonTallyHtml() {
   if (!scored.length) return '';
 
   const weeks = Object.keys(pack.byWeek).map(Number).sort((a, b) => a - b);
-  const su = (key) => formatRecord(scored.map((r) => r[key]?.won).filter(Boolean), 'W', 'L');
-  const ats = (key) => formatRecord(scored.map((r) => r[key]?.ats).filter(Boolean), 'W', 'L');
+  const su = (key, rows = scored) => formatRecord(rows.map((r) => r[key]?.won).filter(Boolean), 'W', 'L', { rateLabel: 'hit' });
+  const ats = (key, rows = scored) => formatRecord(rows.map((r) => r[key]?.ats).filter(Boolean), 'W', 'L');
   const allOu = formatRecord(scored.map((r) => r.ou).filter(Boolean), 'U', 'O', { rateLabel: 'under' });
   const weatherReady = Object.values(pack.byWeek).every((snap) => {
     const entry = state.weather[snap.week];
@@ -2218,8 +2218,35 @@ function seasonTallyHtml() {
   const alertGames = scored.filter((r) => r.weatherAlert);
   const alertOu = formatRecord(alertGames.map((r) => r.ou).filter(Boolean), 'U', 'O', { rateLabel: 'under' });
 
+  // Same early/mid/late bands as the estimated-spread slopes (little data → more data).
+  const BANDS = [
+    { id: 'early', label: 'Weeks 2–4', note: 'little data', test: (w) => w <= 4 },
+    { id: 'mid', label: 'Weeks 5–8', note: 'building', test: (w) => w >= 5 && w <= 8 },
+    { id: 'late', label: 'Weeks 9+', note: 'more data', test: (w) => w >= 9 },
+  ];
+  const bandRows = (band) => scored.filter((r) => band.test(r.week));
+
   const hasQb = scored.some((r) => r.qb);
   const hasAdj = scored.some((r) => r.adj);
+  const bandTable = hasAdj ? `
+      <h4>Opponent-adjusted by stretch</h4>
+      <p class="explain">Straight-up record once opponent-adjusted stats exist (they start after ${SOS_MIN_WEEKS} weeks).
+        Early weeks are noisy; later weeks have more games behind each rating.</p>
+      <div class="table-scroll"><table class="season-table">
+        <thead><tr><th>Stretch</th><th class="num">Straight up</th><th class="num">ATS</th><th class="num">Games</th></tr></thead>
+        <tbody>
+          ${BANDS.map((band) => {
+            const rows = bandRows(band).filter((r) => r.adj);
+            const n = rows.filter((r) => r.adj?.won).length;
+            if (!n) return '';
+            return `<tr><td>${esc(band.label)} <span class="sub">(${esc(band.note)})</span></td>
+              <td class="num">${esc(su('adj', rows) || '—')}</td>
+              <td class="num">${esc(ats('adj', rows) || '—')}</td>
+              <td class="num">${n}</td></tr>`;
+          }).join('')}
+        </tbody>
+      </table></div>` : '';
+
   return `
     <div class="season-tally">
       <h3>Season so far</h3>
@@ -2233,6 +2260,7 @@ function seasonTallyHtml() {
           ${hasAdj ? `<tr><td>Opponent-adjusted</td><td class="num">${esc(su('adj') || '—')}</td><td class="num">${esc(ats('adj') || '—')}</td></tr>` : ''}
         </tbody>
       </table></div>
+      ${bandTable}
       <p class="meta"><strong>O/U (all games):</strong> ${esc(allOu || '—')}.</p>
       <p class="meta"><strong>Weather Under alerts:</strong> ${
         !weatherReady ? 'Loading weather for past weeks…'
