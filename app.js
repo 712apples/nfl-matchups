@@ -2345,8 +2345,15 @@ function renderOverview() {
     const points = v.atsTeam === game.home_team ? -spread : spread;
     const lineText = points === 0 ? 'PK' : points > 0 ? `+${points}` : String(points);
     const gap = Math.abs(v.margin - spread).toFixed(1);
-    return `<span class="sub pick"><span class="name-full">Spread pick: </span><span class="name-short">Pick </span><strong>${esc(v.atsTeam)} ${lineText}</strong></span>
+    return `<span class="sub pick"><span class="name-full">Spread pick: </span><span class="name-short">ATS </span><strong>${esc(v.atsTeam)} ${lineText}</strong></span>
       <span class="sub"><span class="name-full">differs from line by </span><span class="name-short">off by </span>${gap}</span>`;
+  };
+
+  const moneylinePickHtml = (v, game, line) => {
+    if (!v.pickTeam) return '';
+    const ml = v.pickTeam === game.home_team ? line.home_moneyline : line.away_moneyline;
+    const odds = ml == null ? '' : ` ${fmtMoneyline(ml)}`;
+    return `<span class="sub pick"><span class="name-full">Moneyline pick: </span><span class="name-short">ML </span><strong>${esc(v.pickTeam)}${esc(odds)}</strong></span>`;
   };
 
   // Phones drop the leading zero (+.031) so six columns fit.
@@ -2358,6 +2365,7 @@ function renderOverview() {
     return `<td class="num"><strong>${edge}</strong>
       <span class="sub nowrap">≈ ${esc(spreadText(Number(v.margin.toFixed(1)), away, home))}</span>
       ${spreadPickHtml(v, game, line)}
+      ${moneylinePickHtml(v, game, line)}
       <span class="sub nowrap">${esc(away)} ${epa(signed(v.sides[0].value, 3))}</span>
       <span class="sub nowrap">${esc(home)} ${epa(signed(v.sides[1].value, 3))}</span>
       ${resultChips(v)}</td>`;
@@ -2447,16 +2455,16 @@ function renderOverview() {
       <p><strong>≈ spread:</strong> the composite turned into an estimated point spread, including about
         ${SPREAD_HOME_POINTS} points for home field, using how composites translated into final margins in 2017–2025.
         Early in the season composites are noisy, so the same gap is worth fewer points.</p>
-      <p><strong>Two different picks:</strong> the bold team is the composite's pick to <em>win the game</em> (a
-        moneyline pick). The <strong>Spread pick</strong> compares the estimated spread with the betting spread and
-        names the side that looks better against the spread. Example: estimated BAL -3.1, betting ATL -3.5. The
-        estimate thinks Baltimore should be favored, so the spread pick is BAL +3.5, and the estimate differs from the
-        line by 6.6 points. The two picks can be different teams: e.g. estimated NO -0.6 vs betting NO -1.5 picks NO to
-        win, but the spread pick is ATL +1.5. A bigger gap is <em>not</em> a stronger pick: in 2017–2025 testing, spread
-        picks won about 50% at every gap size, and 5+ point gaps won only about 48%, because when the estimate and the
-        market disagree a lot, the market is usually right.</p>
-      <p><strong>Dog:</strong> the pick to win is the betting underdog. <strong>Won / Lost:</strong> whether the
-        pick to win won. <strong>ATS W / L:</strong> whether the spread pick covered.</p>
+      <p><strong>Two different picks:</strong> the bold team is the composite edge; <strong>Moneyline pick</strong> is
+        that same side with the betting ML odds (the pick to win). <strong>Spread pick</strong> compares the estimated
+        spread with the betting spread and names the side that looks better against the spread. Example: estimated
+        BAL -3.1, betting ATL -3.5. The estimate thinks Baltimore should be favored, so the spread pick is BAL +3.5,
+        and the estimate differs from the line by 6.6 points. The two picks can be different teams: e.g. estimated
+        NO -0.6 vs betting NO -1.5 picks NO to win, but the spread pick is ATL +1.5. A bigger gap is <em>not</em> a
+        stronger pick: in 2017–2025 testing, spread picks won about 50% at every gap size, and 5+ point gaps won only
+        about 48%, because when the estimate and the market disagree a lot, the market is usually right.</p>
+      <p><strong>Dog:</strong> the moneyline pick is the betting underdog. <strong>Won / Lost:</strong> whether the
+        moneyline pick won. <strong>ATS W / L:</strong> whether the spread pick covered.</p>
       <p><strong>QB-adjusted / QB change:</strong> the composite with games started by a different QB than this
         week's expected starter counting ${Math.round((snap.qb?.other_qb_weight ?? 0.25) * 100)}%, plus the typical change for a QB's first start.
         It's the same as raw for teams with one starter all season. "QB change" marks teams where it differs; open
