@@ -2,7 +2,7 @@
  "season": 2026,
  "week": 13,
  "stats_through_week": 12,
- "generated_at": "2026-12-02T21:26:53-05:00",
+ "generated_at": "2026-12-02T21:44:42-05:00",
  "backfilled": false,
  "teams": {
   "ARI": {
@@ -8269,8 +8269,8 @@
    "home_team": "TB",
    "spread_line": 6.5,
    "total_line": 40.5,
-   "away_moneyline": 250.0,
-   "home_moneyline": -308.0,
+   "away_moneyline": 251.0,
+   "home_moneyline": -309.0,
    "roof": "outdoors",
    "stadium_id": "TAM00",
    "away_rest": 7,
@@ -8284,6 +8284,13 @@
      "total_line": 40.5,
      "away_moneyline": 250.0,
      "home_moneyline": -308.0
+    },
+    {
+     "time": "2026-12-02T21:44:42-05:00",
+     "spread_line": 6.5,
+     "total_line": 40.5,
+     "away_moneyline": 251.0,
+     "home_moneyline": -309.0
     }
    ]
   },
@@ -8297,8 +8304,8 @@
    "home_team": "NYG",
    "spread_line": -6.5,
    "total_line": 45.5,
-   "away_moneyline": -300.0,
-   "home_moneyline": 245.0,
+   "away_moneyline": -299.0,
+   "home_moneyline": 244.0,
    "roof": "outdoors",
    "stadium_id": "NYC01",
    "away_rest": 7,
@@ -8312,6 +8319,13 @@
      "total_line": 45.5,
      "away_moneyline": -300.0,
      "home_moneyline": 245.0
+    },
+    {
+     "time": "2026-12-02T21:44:42-05:00",
+     "spread_line": -6.5,
+     "total_line": 45.5,
+     "away_moneyline": -299.0,
+     "home_moneyline": 244.0
     }
    ]
   },
