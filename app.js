@@ -1497,6 +1497,26 @@ function underChip(game) {
 }
 
 /**
+ * Traffic-light tier for weather-under interest on the weekly overview.
+ * Based on 2015–2025 / 2016–2025 backtests (flat -110): wind is the main driver;
+ * sensitive QBs and wind+rain are the strongest; rain-only is weaker; alerts with
+ * no sensitive QB and no wind are the weakest "skip" lane.
+ * @param {object} game - Game from the snapshot.
+ * @returns {"green"|"yellow"|"red"|null} null when there's no wind/rain alert.
+ */
+function weatherUnderLight(game) {
+  const flags = weatherFlags(gameWeather(game), gameVenue(game));
+  if (!flags.wind && !flags.rain) return null;
+  const sensitive = hasWeatherSensitiveQb(game);
+  // Green: wind+rain, or wind with a weather-sensitive starter (best hit rate / ROI).
+  if ((flags.wind && flags.rain) || (flags.wind && sensitive)) return 'green';
+  // Yellow: wind without sensitive QB (still +EV historically), or rain-only with sensitive QB.
+  if (flags.wind || (flags.rain && sensitive)) return 'yellow';
+  // Red: rain-only, no sensitive QB — smallest / least reliable under edge.
+  return 'red';
+}
+
+/**
  * Weather card: stadium, conditions during the game, alerts, and what similar weather did historically.
  * @param {object|null} game - Scheduled game, or null for a custom matchup.
  * @returns {void}
@@ -2510,6 +2530,7 @@ function renderOverview() {
   };
 
   const shown = state.starredOnly ? rows.filter((r) => r.sort.starred) : rows;
+  const underLights = { green: 0, yellow: 0, red: 0 };
   const body = shown.map(({ game, line, raw, qb, adj }) => {
     const { away_team: away, home_team: home } = game;
     const final = isFinal(game)
@@ -2519,7 +2540,15 @@ function renderOverview() {
     const qbTags = [away, home].filter(qbChanged).map((t) => `<span class="chip svs">${esc(t)} QB change</span>`);
     const tags = [weatherTags(game), ...qbTags, injuryTags(away), injuryTags(home)].filter(Boolean).join(' ');
     const weather = weatherLine(game);
-    return `<tr class="clickable${game.game_id === state.gameId ? ' selected' : ''}" data-game="${esc(game.game_id)}" tabindex="0">
+    const light = weatherUnderLight(game);
+    if (light) underLights[light] += 1;
+    const lightClass = light ? ` weather-under-${light}` : '';
+    const lightTitle = {
+      green: 'Strong weather under: wind+rain, or wind with a weather-sensitive QB',
+      yellow: 'Okay weather under: wind without a sensitive QB, or rain-only with a sensitive QB',
+      red: 'Weak weather under: rain-only without a sensitive QB — lowest priority',
+    }[light] || '';
+    return `<tr class="clickable${game.game_id === state.gameId ? ' selected' : ''}${lightClass}" data-game="${esc(game.game_id)}" tabindex="0"${lightTitle ? ` title="${esc(lightTitle)}"` : ''}>
       <td>${starButton(game.game_id)}<span class="name-full">${teamBadge(away, false)} @ ${teamBadge(home, false)}</span>
         <span class="name-short">${helmetHtml(away)} ${esc(away)}<br>${helmetHtml(home)} @ ${esc(home)}</span>
         <span class="sub"><span class="name-full">${esc(kickoff)}</span><span class="name-short">${esc(kickoff.replace(/ \d+\/\d+ ·/, '').replace(' ET', ''))}</span></span>${final}
@@ -2554,6 +2583,14 @@ function renderOverview() {
     ? `<tr><td colspan="6" class="meta">No starred games this week. Tap ☆ next to a game to star it.</td></tr>`
     : '';
   const dogs = rows.filter((r) => r.raw?.isDog).length;
+  const lightTotal = underLights.green + underLights.yellow + underLights.red;
+  const underLegend = lightTotal ? `
+    <div class="weather-under-legend" aria-label="Weather under traffic light">
+      <span class="legend-title">Weather unders:</span>
+      <span class="wu-swatch green" title="Wind+rain, or wind with a weather-sensitive QB">Green strong (${underLights.green})</span>
+      <span class="wu-swatch yellow" title="Wind without a sensitive QB, or rain-only with a sensitive QB">Yellow okay (${underLights.yellow})</span>
+      <span class="wu-swatch red" title="Rain-only without a sensitive QB">Red weak (${underLights.red})</span>
+    </div>` : '';
 
   const view = $('overview-view');
   view.innerHTML = `
@@ -2563,6 +2600,7 @@ function renderOverview() {
     ${record}
     ${season}
     ${starFilter}
+    ${underLegend}
     <div class="table-scroll"><table class="overview-table">
       <thead><tr>
         <th>${sortBtn('kickoff')}<br>${sortBtn('starred')}</th>
@@ -2623,7 +2661,10 @@ function renderOverview() {
         small-hand / weaker-arm tags; Josh Allen–type arms are weather-proof and do not get the Under chip). With a
         sensitive QB, wind alerts hit the under about ${WEATHER_HISTORY.sensitive.wind.under}%
         (${WEATHER_HISTORY.sensitive.wind.games} games, ${WEATHER_HISTORY.sensitive.wind.units > 0 ? '+' : ''}${WEATHER_HISTORY.sensitive.wind.units}u at -110).
-        Snow is tagged but isn't an alert. Domes and retractable roofs get no alerts.</p>
+        <strong>Traffic-light row boxes:</strong> <span class="wu-swatch green">green</span> = wind+rain or wind with a
+        sensitive QB (strongest); <span class="wu-swatch yellow">yellow</span> = wind without a sensitive QB, or
+        rain-only with a sensitive QB; <span class="wu-swatch red">red</span> = rain-only without a sensitive QB
+        (weakest / skip). Snow is tagged but isn't an alert. Domes and retractable roofs get no alerts.</p>
       <p><strong>Injury tags:</strong> key players (starters) who are out, doubtful, on IR/PUP, or sat last game
         before this week's report is filed ("out"), or
         questionable ("Q"). Open a game for names, injuries, and who's next up.</p>
