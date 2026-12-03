@@ -239,6 +239,14 @@ tr.big-edge td { background: rgba(56, 189, 248, .08); }
 .star-btn.labeled.on { border-color: var(--warn); }
 .star-filter { display: inline-flex; align-items: center; gap: 6px; margin: 4px 0 10px; font-size: .88rem; color: var(--muted); cursor: pointer; }
 
+/* ---------- Season tally (weekly overview) ---------- */
+.season-tally { margin: 12px 0; padding: 12px; border-radius: 10px; background: var(--panel2); }
+.season-tally h3 { margin: 0 0 4px; font-size: 1rem; }
+.season-tally .explain { margin: 0 0 8px; font-size: .8rem; }
+.season-table { width: auto; min-width: 280px; font-size: .88rem; }
+.season-table th, .season-table td { padding: 5px 10px; }
+.season-tally > .meta { margin: 8px 0 0; }
+
 /* ---------- Weekly overview ---------- */
 .overview-table td { vertical-align: top; }
 .overview-table .sub { display: block; color: var(--muted); font-size: .74rem; margin-top: 1px; }

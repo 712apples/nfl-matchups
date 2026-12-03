@@ -26,7 +26,9 @@
  *   injury tags per team; tapping a game
  *   opens it in the Matchup view. Games can be starred (overview or Matchup
  *   page); stars are saved in the browser (localStorage) and can be sorted,
- *   filtered, and scored once final.
+ *   filtered, and scored once final. A season-long tally sums straight-up and
+ *   ATS records for raw, QB-adjusted, and opponent-adjusted picks across every
+ *   finished week, plus O/U for all games and for weather Under-alert games.
  *   A "Fantasy" view projects DraftKings points for each team's offense,
  *   passing game, running backs, and defense/special teams (model weights from
  *   NFL\nfl_fantasy_backtest.py, 2015-2025), and lists shootouts, sleepers,
@@ -230,6 +232,7 @@ const state = {
   starredOnly: false,
   stadiums: null,   // stadiums.json (locations and roof types)
   weather: {},      // week number -> { status, games: { game_id: summary }, fetchedAt }
+  seasonSnaps: null,   // { status: "loading"|"done"|"error", byWeek: { week: snapshot } }
 };
 
 const $ = (id) => document.getElementById(id);
@@ -634,6 +637,7 @@ function fillGameAndTeamSelects() {
 async function loadWeek(week) {
   const entry = state.index.weeks.find((w) => w.week === Number(week));
   state.snapshot = await fetchJson(`data/${entry.file}`);
+  if (state.seasonSnaps?.byWeek) state.seasonSnaps.byWeek[state.snapshot.week] = state.snapshot;
   fillGameAndTeamSelects();
   renderHeader();
   updateStatsToggle();
@@ -1313,7 +1317,8 @@ async function loadWeather(snap) {
     entry.error = error.message;
   }
   entry.fetchedAt = Date.now();
-  if (state.snapshot?.week === week && state.view !== 'rankings') render();
+  if (state.view === 'overview') renderOverview();
+  else if (state.snapshot?.week === week && state.view !== 'rankings') render();
 }
 
 /**
@@ -1321,8 +1326,8 @@ async function loadWeather(snap) {
  * @param {object} game - Game from the snapshot.
  * @returns {object|null} Output of summarizeWeather().
  */
-function gameWeather(game) {
-  return state.weather[state.snapshot.week]?.games?.[game.game_id] || null;
+function gameWeather(game, week = state.snapshot?.week) {
+  return state.weather[week]?.games?.[game.game_id] || null;
 }
 
 /**
@@ -2022,8 +2027,8 @@ function renderRankings() {
  * @param {string} kind - "raw" or "adj".
  * @returns {number} Projected home margin; positive = home team favored.
  */
-function estimatedMargin(diff, kind) {
-  const band = SPREAD_SLOPES.find((b) => state.snapshot.week <= b.lastWeek);
+function estimatedMargin(diff, kind, week = state.snapshot.week) {
+  const band = SPREAD_SLOPES.find((b) => week <= b.lastWeek);
   return SPREAD_HOME_POINTS + band[kind] * diff;
 }
 
@@ -2033,6 +2038,7 @@ function estimatedMargin(diff, kind) {
  * @param {object} line - Latest recorded betting lines for the game.
  * @param {object} comp - Output of compositeSides().
  * @param {string} kind - "raw" or "adj" (picks the spread slope).
+ * @param {number} [week] - Week number for the early-season spread slope (defaults to the open week).
  * @returns {object|null} null when a team has no data; otherwise
  *   { diff, sides, pickTeam, margin, atsTeam, isDog, won, ats } where pickTeam
  *   has the better composite, margin is the estimated home margin, atsTeam is
@@ -2040,11 +2046,11 @@ function estimatedMargin(diff, kind) {
  *   means the pick is the betting underdog, and won / ats are "W", "L", "T"/"P"
  *   once the game is final (null before).
  */
-function overviewVersion(game, line, comp, kind) {
+function overviewVersion(game, line, comp, kind, week = state.snapshot.week) {
   if (comp.diff == null) return null;
   const { away_team: away, home_team: home } = game;
   const pickTeam = comp.diff > 0 ? home : comp.diff < 0 ? away : null;
-  const margin = estimatedMargin(comp.diff, kind);
+  const margin = estimatedMargin(comp.diff, kind, week);
   const spread = line.spread_line;
   const edge = spread == null ? null : margin - spread;
   const atsTeam = edge == null || edge === 0 ? null : edge > 0 ? home : away;
@@ -2081,6 +2087,160 @@ function recordText(versions, field) {
   const count = (r) => results.filter((x) => x === r).length;
   const draws = count('T') + count('P');
   return `${count('W')}-${count('L')}${draws ? `-${draws}` : ''}`;
+}
+
+/**
+ * Format a W-L or U-O style record from a list of result letters.
+ * @param {string[]} results - Letters such as "W"/"L"/"T" or "U"/"O"/"P".
+ * @param {string} winLetter - Letter that counts as a win (or under).
+ * @param {string} loseLetter - Letter that counts as a loss (or over).
+ * @param {object} [opts] - drawLetters (default T/P) and rateLabel (e.g. "under") to append a %.
+ * @returns {string|null} e.g. "9-6", "7-7-1", or "12-8 (under 60%)", or null if empty.
+ */
+function formatRecord(results, winLetter, loseLetter, opts = {}) {
+  if (!results.length) return null;
+  const drawLetters = opts.drawLetters || ['T', 'P'];
+  const count = (r) => results.filter((x) => x === r).length;
+  const wins = count(winLetter);
+  const losses = count(loseLetter);
+  const draws = drawLetters.reduce((n, r) => n + count(r), 0);
+  const decided = wins + losses;
+  const rate = opts.rateLabel && decided
+    ? ` (${opts.rateLabel} ${Math.round((100 * wins) / decided)}%)`
+    : '';
+  return `${wins}-${losses}${draws ? `-${draws}` : ''}${rate}`;
+}
+
+/**
+ * Whether a finished game went under, over, or pushed the total.
+ * @param {object} game - Game with final scores.
+ * @param {object} line - Latest lines with total_line.
+ * @returns {"U"|"O"|"P"|null} null when the game isn't final or has no total.
+ */
+function ouResult(game, line) {
+  if (!isFinal(game) || line.total_line == null) return null;
+  const total = game.home_score + game.away_score;
+  if (total === line.total_line) return 'P';
+  return total < line.total_line ? 'U' : 'O';
+}
+
+/**
+ * QB-adjusted offense table for one snapshot (same shape as snap.offense).
+ * @param {object} snap - Weekly snapshot.
+ * @returns {object|null} Table, or null when the week has no QB data.
+ */
+function qbOffenseTableFor(snap) {
+  if (!snap.qb?.teams) return null;
+  return Object.fromEntries(Object.entries(snap.offense).map(([abbr, row]) => {
+    const q = snap.qb.teams[abbr];
+    return [abbr, q ? { epa_per_play: q.epa_per_play, epa_per_play_rank: q.epa_per_play_rank } : row];
+  }));
+}
+
+/**
+ * Score one finished or upcoming game the same way the weekly overview does.
+ * @param {object} game - Game from a snapshot.
+ * @param {object} snap - The week's snapshot (composites must be from that week).
+ * @returns {{raw: object|null, qb: object|null, adj: object|null, line: object, ou: string|null, weatherAlert: boolean}}
+ */
+function scoreOverviewGame(game, snap) {
+  const { away_team: away, home_team: home } = game;
+  const line = latestLine(game);
+  const qbTable = qbOffenseTableFor(snap);
+  const hasAdj = Object.keys(snap.offense_adj || {}).length > 0;
+  const raw = overviewVersion(game, line, compositeSides(away, home, snap.offense, snap.defense), 'raw', snap.week);
+  const qb = qbTable
+    ? overviewVersion(game, line, compositeSides(away, home, qbTable, snap.defense), 'raw', snap.week)
+    : null;
+  const adj = hasAdj
+    ? overviewVersion(game, line, compositeSides(away, home, snap.offense_adj, snap.defense_adj), 'adj', snap.week)
+    : null;
+  const flags = weatherFlags(gameWeather(game, snap.week), gameVenue(game));
+  return { raw, qb, adj, line, ou: ouResult(game, line), weatherAlert: flags.wind || flags.rain };
+}
+
+/**
+ * Load every week's snapshot once, then redraw the overview and start weather loads
+ * so the season Under-alert tally can fill in.
+ * @returns {Promise<void>}
+ */
+async function loadSeasonSnaps() {
+  if (!state.index || state.seasonSnaps?.status === 'loading' || state.seasonSnaps?.status === 'done') return;
+  state.seasonSnaps = { status: 'loading', byWeek: {} };
+  try {
+    await Promise.all(state.index.weeks.map(async (entry) => {
+      state.seasonSnaps.byWeek[entry.week] = entry.week === state.snapshot?.week
+        ? state.snapshot
+        : await fetchJson(`data/${entry.file}`);
+    }));
+    if (state.snapshot) state.seasonSnaps.byWeek[state.snapshot.week] = state.snapshot;
+    state.seasonSnaps.status = 'done';
+  } catch (error) {
+    state.seasonSnaps.status = 'error';
+    state.seasonSnaps.error = error.message;
+  }
+  if (state.view === 'overview') renderOverview();
+  if (state.seasonSnaps.status === 'done') {
+    Object.values(state.seasonSnaps.byWeek).forEach((snap) => {
+      if (snap.games.some(isFinal)) loadWeather(snap);
+    });
+  }
+}
+
+/**
+ * Season-long pick and O/U records for the overview page.
+ * @returns {string} HTML block (empty string while there are no finished games yet).
+ */
+function seasonTallyHtml() {
+  const pack = state.seasonSnaps;
+  if (!pack || pack.status === 'loading') {
+    loadSeasonSnaps();
+    return '<p class="meta"><strong>Season so far:</strong> Loading…</p>';
+  }
+  if (pack.status === 'error') {
+    return `<p class="meta"><strong>Season so far:</strong> Could not load past weeks (${esc(pack.error)}).</p>`;
+  }
+
+  const scored = [];
+  Object.values(pack.byWeek).forEach((snap) => {
+    snap.games.filter(isFinal).forEach((game) => scored.push(scoreOverviewGame(game, snap)));
+  });
+  if (!scored.length) return '';
+
+  const weeks = Object.keys(pack.byWeek).map(Number).sort((a, b) => a - b);
+  const su = (key) => formatRecord(scored.map((r) => r[key]?.won).filter(Boolean), 'W', 'L');
+  const ats = (key) => formatRecord(scored.map((r) => r[key]?.ats).filter(Boolean), 'W', 'L');
+  const allOu = formatRecord(scored.map((r) => r.ou).filter(Boolean), 'U', 'O', { rateLabel: 'under' });
+  const weatherReady = Object.values(pack.byWeek).every((snap) => {
+    const entry = state.weather[snap.week];
+    return entry && entry.status !== 'loading';
+  });
+  const alertGames = scored.filter((r) => r.weatherAlert);
+  const alertOu = formatRecord(alertGames.map((r) => r.ou).filter(Boolean), 'U', 'O', { rateLabel: 'under' });
+
+  const hasQb = scored.some((r) => r.qb);
+  const hasAdj = scored.some((r) => r.adj);
+  return `
+    <div class="season-tally">
+      <h3>Season so far</h3>
+      <p class="explain">Weeks ${weeks[0]}–${weeks[weeks.length - 1]} · ${scored.length} finished games.
+        Straight up = pick to win. ATS = spread pick. Records use each week's own stats (what the page showed before kickoff).</p>
+      <div class="table-scroll"><table class="season-table">
+        <thead><tr><th>Version</th><th class="num">Straight up</th><th class="num">ATS</th></tr></thead>
+        <tbody>
+          <tr><td>Raw composite</td><td class="num">${esc(su('raw') || '—')}</td><td class="num">${esc(ats('raw') || '—')}</td></tr>
+          ${hasQb ? `<tr><td>QB-adjusted</td><td class="num">${esc(su('qb') || '—')}</td><td class="num">${esc(ats('qb') || '—')}</td></tr>` : ''}
+          ${hasAdj ? `<tr><td>Opponent-adjusted</td><td class="num">${esc(su('adj') || '—')}</td><td class="num">${esc(ats('adj') || '—')}</td></tr>` : ''}
+        </tbody>
+      </table></div>
+      <p class="meta"><strong>O/U (all games):</strong> ${esc(allOu || '—')}.</p>
+      <p class="meta"><strong>Weather Under alerts:</strong> ${
+        !weatherReady ? 'Loading weather for past weeks…'
+          : alertOu
+            ? `${esc(alertOu)} on ${alertGames.length} wind/rain-alert game${alertGames.length === 1 ? '' : 's'} (the games tagged Under % on the overview).`
+            : 'No finished wind/rain-alert games yet.'
+      }</p>
+    </div>`;
 }
 
 /**
@@ -2213,6 +2373,7 @@ function renderOverview() {
     return `<p class="meta"><strong>${title}:</strong> ${parts.join('; ')}.</p>`;
   };
   const record = recordLine(rows, 'Finished games') + recordLine(rows.filter((r) => r.sort.starred), '★ Starred games');
+  const season = seasonTallyHtml();
   const starFilter = `<label class="star-filter"><input type="checkbox" id="starred-only"${state.starredOnly ? ' checked' : ''}>
     Show starred only (${starredCount})</label>`;
   const emptyRow = state.starredOnly && !shown.length
@@ -2226,6 +2387,7 @@ function renderOverview() {
     <p class="meta">Every game this week. Tap a column name to sort (tap again to reverse), or tap a game to open it.
       The raw composite favors the betting underdog in ${dogs} game${dogs === 1 ? '' : 's'} (tagged Dog).</p>
     ${record}
+    ${season}
     ${starFilter}
     <div class="table-scroll"><table class="overview-table">
       <thead><tr>
@@ -2239,6 +2401,11 @@ function renderOverview() {
       <tbody>${body}${emptyRow}</tbody>
     </table></div>
     <div class="footnote">
+      <p><strong>Season so far:</strong> every finished game from every available week, scored with that week's
+        stats (the same picks the overview would have shown before kickoff). Straight up and ATS cover raw,
+        QB-adjusted, and opponent-adjusted. O/U is the final score vs the last recorded total. Weather Under
+        alerts are the wind/rain games that get the Under % tag; that line needs weather for past weeks, so it
+        may fill in a moment after the page loads.</p>
       <p><strong>★ Stars:</strong> tap ☆ next to a game (here or on the Matchup page) to star games you're
         interested in. Stars are saved in this browser only, so your phone and computer keep separate lists.</p>
       <p><strong>Lines:</strong> the latest recorded spread, moneylines, and over/under (for past weeks, the last line
