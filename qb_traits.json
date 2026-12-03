@@ -1,0 +1,442 @@
+{
+  "version": 1,
+  "source": "NGS prior-season arm proxy (avg_intended_air_yards + max_air_distance), with curated overrides.",
+  "tiers": [
+    "weather_sensitive",
+    "neutral",
+    "weather_proof"
+  ],
+  "qbs": {
+    "00-0036355": {
+      "name": "Justin Herbert",
+      "weather_tier": "weather_proof",
+      "seed_tier": "neutral",
+      "arm_score": 0.171,
+      "avg_intended_air_yards": 8.66,
+      "max_air_distance": 56.0,
+      "curated": true,
+      "note": "Strong arm; curated proof."
+    },
+    "00-0039918": {
+      "name": "Caleb Williams",
+      "weather_tier": "neutral",
+      "seed_tier": "neutral",
+      "arm_score": 0.093,
+      "avg_intended_air_yards": 7.87,
+      "max_air_distance": 58.7,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0036389": {
+      "name": "Jalen Hurts",
+      "weather_tier": "neutral",
+      "seed_tier": "neutral",
+      "arm_score": 0.22,
+      "avg_intended_air_yards": 7.99,
+      "max_air_distance": 59.3,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0034869": {
+      "name": "Sam Darnold",
+      "weather_tier": "neutral",
+      "seed_tier": "neutral",
+      "arm_score": 0.231,
+      "avg_intended_air_yards": 8.88,
+      "max_air_distance": 55.6,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0029604": {
+      "name": "Kirk Cousins",
+      "weather_tier": "weather_sensitive",
+      "seed_tier": "weather_sensitive",
+      "arm_score": -0.4,
+      "avg_intended_air_yards": 7.8,
+      "max_air_distance": 54.5,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0039851": {
+      "name": "Drake Maye",
+      "weather_tier": "neutral",
+      "seed_tier": "neutral",
+      "arm_score": -0.318,
+      "avg_intended_air_yards": 7.33,
+      "max_air_distance": 57.2,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0039150": {
+      "name": "Bryce Young",
+      "weather_tier": "neutral",
+      "seed_tier": "weather_proof",
+      "arm_score": 0.234,
+      "avg_intended_air_yards": 8.69,
+      "max_air_distance": 56.5,
+      "curated": true,
+      "note": "NGS air yards inflated proof seed; curated to neutral."
+    },
+    "00-0026498": {
+      "name": "Matthew Stafford",
+      "weather_tier": "weather_proof",
+      "seed_tier": "weather_proof",
+      "arm_score": 0.391,
+      "avg_intended_air_yards": 7.71,
+      "max_air_distance": 62.0,
+      "curated": true,
+      "note": "Strong arm; curated proof."
+    },
+    "00-0038579": {
+      "name": "Aidan O'Connell",
+      "weather_tier": "weather_sensitive",
+      "seed_tier": "weather_sensitive",
+      "arm_score": -0.642,
+      "avg_intended_air_yards": 7.74,
+      "max_air_distance": 52.6,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0033873": {
+      "name": "Patrick Mahomes",
+      "weather_tier": "weather_proof",
+      "seed_tier": "neutral",
+      "arm_score": -0.248,
+      "avg_intended_air_yards": 6.3,
+      "max_air_distance": 62.2,
+      "curated": true,
+      "note": "Elite arm talent; weather-proof override."
+    },
+    "00-0033537": {
+      "name": "Deshaun Watson",
+      "weather_tier": "neutral",
+      "seed_tier": "neutral",
+      "arm_score": -0.241,
+      "avg_intended_air_yards": 7.15,
+      "max_air_distance": 58.7,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0039910": {
+      "name": "Jayden Daniels",
+      "weather_tier": "weather_proof",
+      "seed_tier": "weather_proof",
+      "arm_score": 0.791,
+      "avg_intended_air_yards": 7.64,
+      "max_air_distance": 65.9,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0034771": {
+      "name": "Mason Rudolph",
+      "weather_tier": "weather_sensitive",
+      "seed_tier": "weather_sensitive",
+      "arm_score": -0.731,
+      "avg_intended_air_yards": 7.32,
+      "max_air_distance": 53.6,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0033662": {
+      "name": "Cooper Rush",
+      "weather_tier": "weather_sensitive",
+      "seed_tier": "weather_sensitive",
+      "arm_score": -0.942,
+      "avg_intended_air_yards": 7.11,
+      "max_air_distance": 52.5,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0029263": {
+      "name": "Russell Wilson",
+      "weather_tier": "neutral",
+      "seed_tier": "neutral",
+      "arm_score": -0.1,
+      "avg_intended_air_yards": 7.72,
+      "max_air_distance": 57.6,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0036972": {
+      "name": "Mac Jones",
+      "weather_tier": "neutral",
+      "seed_tier": "neutral",
+      "arm_score": 0.194,
+      "avg_intended_air_yards": 7.23,
+      "max_air_distance": 62.3,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0033119": {
+      "name": "Jacoby Brissett",
+      "weather_tier": "neutral",
+      "seed_tier": "neutral",
+      "arm_score": -0.019,
+      "avg_intended_air_yards": 7.11,
+      "max_air_distance": 60.8,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0035228": {
+      "name": "Kyler Murray",
+      "weather_tier": "weather_sensitive",
+      "seed_tier": "weather_sensitive",
+      "arm_score": -0.959,
+      "avg_intended_air_yards": 7.08,
+      "max_air_distance": 52.5,
+      "curated": true,
+      "note": "Smaller hands; curated sensitive."
+    },
+    "00-0034796": {
+      "name": "Lamar Jackson",
+      "weather_tier": "weather_proof",
+      "seed_tier": "weather_proof",
+      "arm_score": 0.631,
+      "avg_intended_air_yards": 9.01,
+      "max_air_distance": 58.7,
+      "curated": true,
+      "note": "Strong arm; weather-proof override."
+    },
+    "00-0039163": {
+      "name": "C.J. Stroud",
+      "weather_tier": "weather_proof",
+      "seed_tier": "weather_proof",
+      "arm_score": 1.225,
+      "avg_intended_air_yards": 8.34,
+      "max_air_distance": 66.9,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0026158": {
+      "name": "Joe Flacco",
+      "weather_tier": "weather_proof",
+      "seed_tier": "weather_proof",
+      "arm_score": 1.143,
+      "avg_intended_air_yards": 8.74,
+      "max_air_distance": 64.5,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0031503": {
+      "name": "Jameis Winston",
+      "weather_tier": "weather_proof",
+      "seed_tier": "weather_proof",
+      "arm_score": 1.137,
+      "avg_intended_air_yards": 9.24,
+      "max_air_distance": 62.3,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0036264": {
+      "name": "Jordan Love",
+      "weather_tier": "weather_proof",
+      "seed_tier": "weather_proof",
+      "arm_score": 0.791,
+      "avg_intended_air_yards": 8.87,
+      "max_air_distance": 60.8,
+      "curated": true,
+      "note": "Strong arm; curated proof."
+    },
+    "00-0039376": {
+      "name": "Spencer Rattler",
+      "weather_tier": "neutral",
+      "seed_tier": "neutral",
+      "arm_score": -0.248,
+      "avg_intended_air_yards": 7.76,
+      "max_air_distance": 56.0,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0027973": {
+      "name": "Andy Dalton",
+      "weather_tier": "weather_sensitive",
+      "seed_tier": "weather_sensitive",
+      "arm_score": -1.164,
+      "avg_intended_air_yards": 6.72,
+      "max_air_distance": 52.2,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0035710": {
+      "name": "Daniel Jones",
+      "weather_tier": "weather_proof",
+      "seed_tier": "weather_proof",
+      "arm_score": 0.369,
+      "avg_intended_air_yards": 7.3,
+      "max_air_distance": 63.5,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0034855": {
+      "name": "Baker Mayfield",
+      "weather_tier": "neutral",
+      "seed_tier": "neutral",
+      "arm_score": -0.334,
+      "avg_intended_air_yards": 6.82,
+      "max_air_distance": 59.2,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0036971": {
+      "name": "Trevor Lawrence",
+      "weather_tier": "weather_proof",
+      "seed_tier": "weather_proof",
+      "arm_score": 0.797,
+      "avg_intended_air_yards": 9.26,
+      "max_air_distance": 59.2,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0036212": {
+      "name": "Tua Tagovailoa",
+      "weather_tier": "weather_sensitive",
+      "seed_tier": "weather_sensitive",
+      "arm_score": -1.061,
+      "avg_intended_air_yards": 5.57,
+      "max_air_distance": 57.9,
+      "curated": true,
+      "note": "Smaller hands / wet-ball concerns; curated sensitive."
+    },
+    "00-0036442": {
+      "name": "Joe Burrow",
+      "weather_tier": "neutral",
+      "seed_tier": "weather_sensitive",
+      "arm_score": -0.4,
+      "avg_intended_air_yards": 7.43,
+      "max_air_distance": 56.1,
+      "curated": true,
+      "note": "Short-pass scheme; arm not weather-sensitive. Curated to neutral."
+    },
+    "00-0036945": {
+      "name": "Justin Fields",
+      "weather_tier": "weather_sensitive",
+      "seed_tier": "weather_sensitive",
+      "arm_score": -1.117,
+      "avg_intended_air_yards": 7.67,
+      "max_air_distance": 48.6,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0035704": {
+      "name": "Drew Lock",
+      "weather_tier": "weather_sensitive",
+      "seed_tier": "weather_sensitive",
+      "arm_score": -0.892,
+      "avg_intended_air_yards": 7.06,
+      "max_air_distance": 53.2,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0031280": {
+      "name": "Derek Carr",
+      "weather_tier": "weather_proof",
+      "seed_tier": "weather_proof",
+      "arm_score": 0.296,
+      "avg_intended_air_yards": 8.4,
+      "max_air_distance": 58.3,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0033077": {
+      "name": "Dak Prescott",
+      "weather_tier": "neutral",
+      "seed_tier": "weather_sensitive",
+      "arm_score": -0.57,
+      "avg_intended_air_yards": 7.82,
+      "max_air_distance": 52.9,
+      "curated": true,
+      "note": "Seed was scheme-short; curated to neutral."
+    },
+    "00-0034857": {
+      "name": "Josh Allen",
+      "weather_tier": "weather_proof",
+      "seed_tier": "weather_proof",
+      "arm_score": 0.504,
+      "avg_intended_air_yards": 8.32,
+      "max_air_distance": 60.5,
+      "curated": true,
+      "note": "Strong arm / large hands; weather-proof override."
+    },
+    "00-0037834": {
+      "name": "Brock Purdy",
+      "weather_tier": "neutral",
+      "seed_tier": "neutral",
+      "arm_score": -0.196,
+      "avg_intended_air_yards": 8.74,
+      "max_air_distance": 52.4,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0039152": {
+      "name": "Will Levis",
+      "weather_tier": "weather_proof",
+      "seed_tier": "weather_proof",
+      "arm_score": 0.404,
+      "avg_intended_air_yards": 8.62,
+      "max_air_distance": 58.3,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0030565": {
+      "name": "Geno Smith",
+      "weather_tier": "weather_sensitive",
+      "seed_tier": "weather_sensitive",
+      "arm_score": -0.483,
+      "avg_intended_air_yards": 7.17,
+      "max_air_distance": 56.4,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0039164": {
+      "name": "Anthony Richardson",
+      "weather_tier": "weather_proof",
+      "seed_tier": "weather_proof",
+      "arm_score": 2.763,
+      "avg_intended_air_yards": 12.03,
+      "max_air_distance": 65.3,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0023459": {
+      "name": "Aaron Rodgers",
+      "weather_tier": "neutral",
+      "seed_tier": "neutral",
+      "arm_score": -0.132,
+      "avg_intended_air_yards": 6.72,
+      "max_air_distance": 61.4,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0033106": {
+      "name": "Jared Goff",
+      "weather_tier": "neutral",
+      "seed_tier": "weather_sensitive",
+      "arm_score": -0.642,
+      "avg_intended_air_yards": 6.83,
+      "max_air_distance": 56.4,
+      "curated": true,
+      "note": "Timing/scheme QB; curated off sensitive seed."
+    },
+    "00-0035289": {
+      "name": "Gardner Minshew",
+      "weather_tier": "weather_sensitive",
+      "seed_tier": "weather_sensitive",
+      "arm_score": -1.505,
+      "avg_intended_air_yards": 6.03,
+      "max_air_distance": 52.0,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    },
+    "00-0039732": {
+      "name": "Bo Nix",
+      "weather_tier": "weather_proof",
+      "seed_tier": "weather_proof",
+      "arm_score": 0.958,
+      "avg_intended_air_yards": 7.39,
+      "max_air_distance": 68.5,
+      "curated": false,
+      "note": "Seeded from prior-season NGS arm proxy; set curated true to lock."
+    }
+  },
+  "note": "weather_sensitive = more affected by wind/rain for under tags; weather_proof = less. Seeded from prior-season NGS arm proxy; curated entries are locked."
+}

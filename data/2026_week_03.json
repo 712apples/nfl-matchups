@@ -4888,7 +4888,8 @@
       "epa_per_play": 0.0141
      }
     ],
-    "epa_per_play_rank": 16
+    "epa_per_play_rank": 16,
+    "weather_tier": "neutral"
    },
    "ATL": {
     "starter": "Michael Penix Jr.",
@@ -4911,7 +4912,8 @@
       "epa_per_play": -0.3881
      }
     ],
-    "epa_per_play_rank": 31
+    "epa_per_play_rank": 31,
+    "weather_tier": "neutral"
    },
    "BAL": {
     "starter": "Lamar Jackson",
@@ -4929,7 +4931,8 @@
       "epa_per_play": 0.2627
      }
     ],
-    "epa_per_play_rank": 3
+    "epa_per_play_rank": 3,
+    "weather_tier": "weather_proof"
    },
    "BUF": {
     "starter": "Josh Allen",
@@ -4947,7 +4950,8 @@
       "epa_per_play": 0.3434
      }
     ],
-    "epa_per_play_rank": 2
+    "epa_per_play_rank": 2,
+    "weather_tier": "weather_proof"
    },
    "CAR": {
     "starter": "Bryce Young",
@@ -4965,7 +4969,8 @@
       "epa_per_play": 0.2011
      }
     ],
-    "epa_per_play_rank": 4
+    "epa_per_play_rank": 4,
+    "weather_tier": "neutral"
    },
    "CHI": {
     "starter": "Case Keenum",
@@ -4983,7 +4988,8 @@
       "epa_per_play": 0.0877
      }
     ],
-    "epa_per_play_rank": 18
+    "epa_per_play_rank": 18,
+    "weather_tier": "neutral"
    },
    "CIN": {
     "starter": "Joe Burrow",
@@ -5001,7 +5007,8 @@
       "epa_per_play": 0.0257
      }
     ],
-    "epa_per_play_rank": 15
+    "epa_per_play_rank": 15,
+    "weather_tier": "neutral"
    },
    "CLE": {
     "starter": "Deshaun Watson",
@@ -5019,7 +5026,8 @@
       "epa_per_play": -0.2104
      }
     ],
-    "epa_per_play_rank": 30
+    "epa_per_play_rank": 30,
+    "weather_tier": "neutral"
    },
    "DAL": {
     "starter": "Dak Prescott",
@@ -5037,7 +5045,8 @@
       "epa_per_play": 0.2002
      }
     ],
-    "epa_per_play_rank": 5
+    "epa_per_play_rank": 5,
+    "weather_tier": "neutral"
    },
    "DEN": {
     "starter": "Bo Nix",
@@ -5055,7 +5064,8 @@
       "epa_per_play": -0.0403
      }
     ],
-    "epa_per_play_rank": 23
+    "epa_per_play_rank": 23,
+    "weather_tier": "weather_proof"
    },
    "DET": {
     "starter": "Jared Goff",
@@ -5073,7 +5083,8 @@
       "epa_per_play": 0.0374
      }
     ],
-    "epa_per_play_rank": 14
+    "epa_per_play_rank": 14,
+    "weather_tier": "neutral"
    },
    "GB": {
     "starter": "Jordan Love",
@@ -5091,7 +5102,8 @@
       "epa_per_play": -0.1905
      }
     ],
-    "epa_per_play_rank": 29
+    "epa_per_play_rank": 29,
+    "weather_tier": "weather_proof"
    },
    "HOU": {
     "starter": "C.J. Stroud",
@@ -5109,7 +5121,8 @@
       "epa_per_play": -0.0386
      }
     ],
-    "epa_per_play_rank": 22
+    "epa_per_play_rank": 22,
+    "weather_tier": "weather_proof"
    },
    "IND": {
     "starter": "Daniel Jones",
@@ -5127,7 +5140,8 @@
       "epa_per_play": -0.0353
      }
     ],
-    "epa_per_play_rank": 21
+    "epa_per_play_rank": 21,
+    "weather_tier": "weather_proof"
    },
    "JAX": {
     "starter": "Trevor Lawrence",
@@ -5145,7 +5159,8 @@
       "epa_per_play": 0.1181
      }
     ],
-    "epa_per_play_rank": 7
+    "epa_per_play_rank": 7,
+    "weather_tier": "weather_proof"
    },
    "KC": {
     "starter": "Patrick Mahomes",
@@ -5163,7 +5178,8 @@
       "epa_per_play": 0.1927
      }
     ],
-    "epa_per_play_rank": 6
+    "epa_per_play_rank": 6,
+    "weather_tier": "weather_proof"
    },
    "LA": {
     "starter": "Matthew Stafford",
@@ -5181,7 +5197,8 @@
       "epa_per_play": 0.1031
      }
     ],
-    "epa_per_play_rank": 8
+    "epa_per_play_rank": 8,
+    "weather_tier": "weather_proof"
    },
    "LAC": {
     "starter": "Justin Herbert",
@@ -5199,7 +5216,8 @@
       "epa_per_play": -0.1815
      }
     ],
-    "epa_per_play_rank": 28
+    "epa_per_play_rank": 28,
+    "weather_tier": "weather_proof"
    },
    "LV": {
     "starter": "Kirk Cousins",
@@ -5217,7 +5235,8 @@
       "epa_per_play": 0.0721
      }
     ],
-    "epa_per_play_rank": 9
+    "epa_per_play_rank": 9,
+    "weather_tier": "weather_sensitive"
    },
    "MIA": {
     "starter": "Malik Willis",
@@ -5235,7 +5254,8 @@
       "epa_per_play": -0.0131
      }
     ],
-    "epa_per_play_rank": 19
+    "epa_per_play_rank": 19,
+    "weather_tier": "neutral"
    },
    "MIN": {
     "starter": "Kyler Murray",
@@ -5258,7 +5278,8 @@
       "epa_per_play": -0.0779
      }
     ],
-    "epa_per_play_rank": 24
+    "epa_per_play_rank": 24,
+    "weather_tier": "weather_sensitive"
    },
    "NE": {
     "starter": "Drake Maye",
@@ -5276,7 +5297,8 @@
       "epa_per_play": -0.058
      }
     ],
-    "epa_per_play_rank": 26
+    "epa_per_play_rank": 26,
+    "weather_tier": "neutral"
    },
    "NO": {
     "starter": "Tyler Shough",
@@ -5294,7 +5316,8 @@
       "epa_per_play": 0.0104
      }
     ],
-    "epa_per_play_rank": 17
+    "epa_per_play_rank": 17,
+    "weather_tier": "neutral"
    },
    "NYG": {
     "starter": "Jameis Winston",
@@ -5312,7 +5335,8 @@
       "epa_per_play": 0.0421
      }
     ],
-    "epa_per_play_rank": 25
+    "epa_per_play_rank": 25,
+    "weather_tier": "weather_proof"
    },
    "NYJ": {
     "starter": "Geno Smith",
@@ -5330,7 +5354,8 @@
       "epa_per_play": 0.0545
      }
     ],
-    "epa_per_play_rank": 11
+    "epa_per_play_rank": 11,
+    "weather_tier": "weather_sensitive"
    },
    "PHI": {
     "starter": "Jalen Hurts",
@@ -5348,7 +5373,8 @@
       "epa_per_play": 0.0523
      }
     ],
-    "epa_per_play_rank": 12
+    "epa_per_play_rank": 12,
+    "weather_tier": "neutral"
    },
    "PIT": {
     "starter": "Aaron Rodgers",
@@ -5366,7 +5392,8 @@
       "epa_per_play": -0.3379
      }
     ],
-    "epa_per_play_rank": 32
+    "epa_per_play_rank": 32,
+    "weather_tier": "neutral"
    },
    "SEA": {
     "starter": "Drew Lock",
@@ -5389,7 +5416,8 @@
       "epa_per_play": 0.0656
      }
     ],
-    "epa_per_play_rank": 10
+    "epa_per_play_rank": 10,
+    "weather_tier": "weather_sensitive"
    },
    "SF": {
     "starter": "Brock Purdy",
@@ -5407,7 +5435,8 @@
       "epa_per_play": 0.382
      }
     ],
-    "epa_per_play_rank": 1
+    "epa_per_play_rank": 1,
+    "weather_tier": "neutral"
    },
    "TB": {
     "starter": "Baker Mayfield",
@@ -5425,7 +5454,8 @@
       "epa_per_play": -0.176
      }
     ],
-    "epa_per_play_rank": 27
+    "epa_per_play_rank": 27,
+    "weather_tier": "neutral"
    },
    "TEN": {
     "starter": "Cam Ward",
@@ -5443,7 +5473,8 @@
       "epa_per_play": -0.0346
      }
     ],
-    "epa_per_play_rank": 20
+    "epa_per_play_rank": 20,
+    "weather_tier": "neutral"
    },
    "WAS": {
     "starter": "Jayden Daniels",
@@ -5461,7 +5492,8 @@
       "epa_per_play": 0.0402
      }
     ],
-    "epa_per_play_rank": 13
+    "epa_per_play_rank": 13,
+    "weather_tier": "weather_proof"
    }
   }
  }

@@ -188,17 +188,25 @@ const WEATHER_GAME_HOURS = 4;
 const WEATHER_FORECAST_DAYS = 15;    // Open-Meteo forecasts reach about 16 days ahead
 const WEATHER_ARCHIVE_AFTER = 80;    // Games older than this many days use the historical archive
 const WEATHER_REFRESH_MIN = 30;      // Re-download the forecast after this many minutes
-const WEATHER_WIND_ALERT = 15;       // Average wind (mph) for a wind alert...
+const WEATHER_WIND_ALERT = 20;       // Average wind (mph) for a wind alert (stricter; was 15)...
 const WEATHER_GUST_ALERT = 25;       // ...or strongest gust (mph)
 const WEATHER_RAIN_ALERT = 0.10;     // Inches of rain during the game for a rain alert...
 const WEATHER_RAIN_CHANCE = 50;      // ...when the forecast chance of rain is at least this (%)
 const WEATHER_SNOW_NOTE = 0.25;      // Inches of snow for a "Snow" tag (not an alert: not backed by the backtest)
+// Open-air history from nfl_weather_backtest.py / nfl_weather_qb_backtest.py (2016-2025 for QB split).
+// Under chips only fire when a weather alert hits AND at least one starter is weather_sensitive.
 const WEATHER_HISTORY = {
-  wind: { games: 445, under: 61, points: 2.3 },
-  rain: { games: 125, under: 65, points: 4.2 },
-  both: { games: 56, under: 70, points: 5.3 },   // wind alert and rain alert in the same game
+  wind: { games: 405, under: 60, points: 2.3 },
+  rain: { games: 116, under: 64, points: 4.2 },
+  both: { games: 50, under: 66, points: 5.3 },
   snow: { games: 18, under: 50 },
   openAirUnder: 52,
+  // At least one weather-sensitive starter (NGS arm-proxy bottom third + curated tiers).
+  sensitive: {
+    wind: { games: 122, under: 65, units: 29.8 },
+    rain: { games: 38, under: 65, units: 8.8 },
+    both: { games: 17, under: 71, units: 5.9 },
+  },
 };
 const WEATHER_CODES = [
   [0, 'Clear'], [2, 'Partly cloudy'], [3, 'Cloudy'], [48, 'Fog'], [57, 'Drizzle'], [67, 'Rain'],
@@ -242,6 +250,7 @@ const state = {
   stars: loadStars(),
   starredOnly: false,
   stadiums: null,   // stadiums.json (locations and roof types)
+  qbTraits: null,   // qb_traits.json -> { byId, byName } weather tiers
   weather: {},      // week number -> { status, games: { game_id: summary }, fetchedAt }
   seasonSnaps: null,   // { status: "loading"|"done"|"error", byWeek: { week: snapshot } }
 };
@@ -1369,15 +1378,56 @@ function weatherFlags(w, venue) {
 }
 
 /**
- * Historical under record for a game's weather alerts (wind, rain, or both).
- * @param {{wind: boolean, rain: boolean}} flags - Output of weatherFlags().
- * @returns {object|null} { games, under (%), points, what } or null when there's no alert.
+ * Weather tier for a team's expected starter (from the snapshot or qb_traits.json).
+ * @param {string} abbr - Team abbreviation.
+ * @param {object} [snap=state.snapshot] - Weekly snapshot.
+ * @returns {"weather_sensitive"|"neutral"|"weather_proof"}
  */
-function underHistory(flags) {
+function weatherTierFor(abbr, snap = state.snapshot) {
+  const q = snap?.qb?.teams?.[abbr];
+  if (q?.weather_tier) return q.weather_tier;
+  const byId = state.qbTraits?.byId || {};
+  const byName = state.qbTraits?.byName || {};
+  if (q?.starter_id && byId[q.starter_id]) return byId[q.starter_id];
+  if (q?.starter && byName[String(q.starter).toLowerCase()]) return byName[String(q.starter).toLowerCase()];
+  return 'neutral';
+}
+
+/**
+ * Whether at least one starter is tagged weather_sensitive (stricter under filter).
+ * @param {object} game - Game with away_team / home_team.
+ * @param {object} [snap=state.snapshot] - Weekly snapshot for those teams' QBs.
+ * @returns {boolean}
+ */
+function hasWeatherSensitiveQb(game, snap = state.snapshot) {
+  return [game.away_team, game.home_team].some((t) => weatherTierFor(t, snap) === 'weather_sensitive');
+}
+
+/**
+ * Historical under record for a game's weather alerts (wind, rain, or both).
+ * Uses the sensitive-QB rates when the under chip is allowed.
+ * @param {{wind: boolean, rain: boolean}} flags - Output of weatherFlags().
+ * @param {boolean} [sensitive=true] - Use the weather_sensitive starter subset.
+ * @returns {object|null} { games, under (%), points?, units?, what } or null when there's no alert.
+ */
+function underHistory(flags, sensitive = true) {
   const h = WEATHER_HISTORY;
-  if (flags.wind && flags.rain) return { ...h.both, what: 'strong wind and rain' };
-  if (flags.wind) return { ...h.wind, what: `${WEATHER_WIND_ALERT}+ mph wind or ${WEATHER_GUST_ALERT}+ mph gusts` };
-  if (flags.rain) return { ...h.rain, what: `${WEATHER_RAIN_ALERT.toFixed(2)}+ inches of rain` };
+  const src = sensitive ? h.sensitive : h;
+  if (flags.wind && flags.rain) {
+    return { ...src.both, what: 'strong wind and rain with a weather-sensitive QB' };
+  }
+  if (flags.wind) {
+    return {
+      ...src.wind,
+      what: `${WEATHER_WIND_ALERT}+ mph wind or ${WEATHER_GUST_ALERT}+ mph gusts with a weather-sensitive QB`,
+    };
+  }
+  if (flags.rain) {
+    return {
+      ...src.rain,
+      what: `${WEATHER_RAIN_ALERT.toFixed(2)}+ inches of rain with a weather-sensitive QB`,
+    };
+  }
   return null;
 }
 
@@ -1426,17 +1476,24 @@ function weatherTags(game) {
   if (flags.wind) chips.push('<span class="chip def big">Wind alert</span>');
   if (flags.rain) chips.push('<span class="chip def big">Rain alert</span>');
   if (flags.snow) chips.push('<span class="chip lean">Snow</span>');
+  if ((flags.wind || flags.rain) && hasWeatherSensitiveQb(game)) {
+    chips.push('<span class="chip lean">Sensitive QB</span>');
+  }
   return chips.join(' ');
 }
 
 /**
- * "Under 61%" chip for the weekly overview when a weather alert applies.
+ * "Under %" chip when a weather alert hits and at least one starter is weather_sensitive.
  * @param {object} game - Game from the snapshot.
- * @returns {string} HTML chip ('' when there's no alert).
+ * @returns {string} HTML chip ('' when the stricter filter does not apply).
  */
 function underChip(game) {
-  const under = underHistory(weatherFlags(gameWeather(game), gameVenue(game)));
-  return under ? `<span class="sub"><span class="chip under" title="In past games with ${esc(under.what)}, the under hit ${under.under}% of the time">Under ${under.under}%</span></span>` : '';
+  const flags = weatherFlags(gameWeather(game), gameVenue(game));
+  if (!(flags.wind || flags.rain) || !hasWeatherSensitiveQb(game)) return '';
+  const under = underHistory(flags, true);
+  if (!under) return '';
+  const units = under.units != null ? ` · ${under.units > 0 ? '+' : ''}${under.units}u at -110` : '';
+  return `<span class="sub"><span class="chip under" title="In past games with ${esc(under.what)}, the under hit ${under.under}% of the time${units}">Under ${under.under}%</span></span>`;
 }
 
 /**
@@ -1489,15 +1546,19 @@ function renderWeather(game) {
     </div>`;
 
   const h = WEATHER_HISTORY;
+  const sensitive = hasWeatherSensitiveQb(game);
+  const sensitiveNames = [game.away_team, game.home_team]
+    .filter((t) => weatherTierFor(t) === 'weather_sensitive')
+    .map((t) => teamQb(t)?.starter || t);
   const alerts = [];
   if (flags.wind) {
     alerts.push(`<strong>Wind alert:</strong> ${final ? 'wind averaged' : 'forecast wind of'} ${Math.round(w.wind)} mph with gusts up to
-      ${Math.round(w.gust)} mph. In 2015–2025, open-air games with ${WEATHER_WIND_ALERT}+ mph wind or ${WEATHER_GUST_ALERT}+ mph gusts went
+      ${Math.round(w.gust)} mph. In 2016–2025, open-air games with ${WEATHER_WIND_ALERT}+ mph wind or ${WEATHER_GUST_ALERT}+ mph gusts went
       under the closing total ${h.wind.under}% of the time (${h.wind.games} games), scoring ${h.wind.points} points below it on average.`);
   }
   if (flags.rain) {
     alerts.push(`<strong>Rain alert:</strong> about ${w.rain.toFixed(2)} inches of rain ${final ? 'fell' : 'expected'} during the game${w.chance != null ? ` (${w.chance}% chance)` : ''}.
-      In 2015–2025, games with ${WEATHER_RAIN_ALERT.toFixed(2)}+ inches of rain went under the closing total ${h.rain.under}% of the time
+      In 2016–2025, games with ${WEATHER_RAIN_ALERT.toFixed(2)}+ inches of rain went under the closing total ${h.rain.under}% of the time
       (${h.rain.games} games), scoring ${h.rain.points} points below it on average.`);
   }
   const notes = [];
@@ -1508,8 +1569,16 @@ function renderWeather(game) {
   if (venue.setting === 'retractable') {
     notes.push('This stadium has a retractable roof, which is usually closed in bad or cold weather, so no alerts are shown. The forecast applies only if the roof is open.');
   }
+  if ((flags.wind || flags.rain) && sensitiveNames.length) {
+    notes.push(`<strong>Weather-sensitive QB:</strong> ${esc(sensitiveNames.join(', '))} —
+      unders are tagged only when wind/rain hits <em>and</em> at least one starter is in the weather-sensitive tier
+      (smaller-arm / small-hand proxies; Josh Allen–type arms are weather-proof).`);
+  } else if (flags.wind || flags.rain) {
+    notes.push(`<strong>No Under tag:</strong> weather alerts still show, but the Under % chip needs a weather-sensitive
+      starter. Strong-armed QBs (weather-proof) are treated as less affected.`);
+  }
 
-  const under = underHistory(flags);
+  const under = (flags.wind || flags.rain) && sensitive ? underHistory(flags, true) : null;
   let underNote = '';
   if (under) {
     const total = latestLine(game).total_line;
@@ -2183,9 +2252,10 @@ function scoreOverviewGame(game, snap) {
     : null;
   const adjImplied = impliedProb(adjMl);
   const adjPrice = adjImplied == null ? null : adjImplied < ML_VALUE_HIT ? 'value' : 'chalk';
+  const weatherAlert = (flags.wind || flags.rain) && hasWeatherSensitiveQb(game, snap);
   return {
     week: snap.week, raw, qb, adj, line, ou: ouResult(game, line),
-    weatherAlert: flags.wind || flags.rain, adjPrice,
+    weatherAlert, adjPrice,
   };
 }
 
@@ -2322,7 +2392,7 @@ function seasonTallyHtml() {
       <p class="meta"><strong>Weather Under alerts:</strong> ${
         !weatherReady ? 'Loading weather for past weeks…'
           : alertOu
-            ? `${esc(alertOu)} on ${alertGames.length} wind/rain-alert game${alertGames.length === 1 ? '' : 's'} (the games tagged Under % on the overview).`
+            ? `${esc(alertOu)} on ${alertGames.length} wind/rain + weather-sensitive QB game${alertGames.length === 1 ? '' : 's'} (Under % tags).`
             : 'No finished wind/rain-alert games yet.'
       }</p>
     </div>`;
@@ -2508,8 +2578,8 @@ function renderOverview() {
       <p><strong>Season so far:</strong> every finished game from every available week, scored with that week's
         stats (the same picks the overview would have shown before kickoff). Straight up and ATS cover raw,
         QB-adjusted, and opponent-adjusted. O/U is the final score vs the last recorded total. Weather Under
-        alerts are the wind/rain games that get the Under % tag; that line needs weather for past weeks, so it
-        may fill in a moment after the page loads.</p>
+        alerts are wind/rain games that also have a weather-sensitive starter (Under % tags only); that line needs
+        weather for past weeks, so it may fill in a moment after the page loads.</p>
       <p><strong>★ Stars:</strong> tap ☆ next to a game (here or on the Matchup page) to star games you're
         interested in. Stars are saved in this browser only, so your phone and computer keep separate lists.</p>
       <p><strong>Lines:</strong> the latest recorded spread, moneylines, and over/under (for past weeks, the last line
@@ -2546,11 +2616,14 @@ function renderOverview() {
         (wind 12–24 mph = 12 mph wind with gusts up to 24), and the chance of rain. It's a live forecast from
         Open-Meteo; finished games show the weather that happened. <strong>Wind alert:</strong> ${WEATHER_WIND_ALERT}+ mph
         wind or ${WEATHER_GUST_ALERT}+ mph gusts. <strong>Rain alert:</strong> ${WEATHER_RAIN_ALERT.toFixed(2)}+ inches of rain
-        likely. In 2015–2025 open-air games, those went under the total ${WEATHER_HISTORY.wind.under}% and
-        ${WEATHER_HISTORY.rain.under}% of the time (both together: ${WEATHER_HISTORY.both.under}%; all open-air games: about
-        ${WEATHER_HISTORY.openAirUnder}%). The <strong>Under %</strong> tag under the total shows that rate for the game's
-        alert; the total may already include the forecast. Snow is tagged
-        but isn't an alert, since snow games split evenly in testing. Domes and retractable roofs get no alerts.</p>
+        likely. In 2016–2025 open-air games, those went under ${WEATHER_HISTORY.wind.under}% and
+        ${WEATHER_HISTORY.rain.under}% of the time (both: ${WEATHER_HISTORY.both.under}%; all open-air: about
+        ${WEATHER_HISTORY.openAirUnder}%). The <strong>Under %</strong> tag is stricter: weather alert
+        <em>and</em> at least one <strong>weather-sensitive</strong> starter (NGS arm-proxy bottom tier + curated
+        small-hand / weaker-arm tags; Josh Allen–type arms are weather-proof and do not get the Under chip). With a
+        sensitive QB, wind alerts hit the under about ${WEATHER_HISTORY.sensitive.wind.under}%
+        (${WEATHER_HISTORY.sensitive.wind.games} games, ${WEATHER_HISTORY.sensitive.wind.units > 0 ? '+' : ''}${WEATHER_HISTORY.sensitive.wind.units}u at -110).
+        Snow is tagged but isn't an alert. Domes and retractable roofs get no alerts.</p>
       <p><strong>Injury tags:</strong> key players (starters) who are out, doubtful, on IR/PUP, or sat last game
         before this week's report is filed ("out"), or
         questionable ("Q"). Open a game for names, injuries, and who's next up.</p>
@@ -2987,6 +3060,18 @@ async function init() {
     state.index = await fetchJson('data/weeks.json');
     if (!state.index.weeks.length) throw new Error('No weekly data yet. Run nfl_team_stats.py after week 1.');
     state.stadiums = await fetchJson('stadiums.json').catch(() => null);   // weather is skipped if this fails
+    const traits = await fetchJson('qb_traits.json').catch(() => null);
+    if (traits?.qbs) {
+      const byId = {};
+      const byName = {};
+      Object.entries(traits.qbs).forEach(([id, entry]) => {
+        const tier = entry?.weather_tier;
+        if (!tier) return;
+        byId[id] = tier;
+        if (entry.name) byName[String(entry.name).toLowerCase()] = tier;
+      });
+      state.qbTraits = { byId, byName };
+    }
     const week = fillWeekSelect();
     await loadWeek(week);
   } catch (error) {

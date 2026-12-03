@@ -21,7 +21,7 @@
  * Location: D:\OneDrive\Code\DFS_direct\NFL\nfl-matchups\sw.js
  */
 
-const CACHE_VERSION = 'nfl-matchups-v12';
+const CACHE_VERSION = 'nfl-matchups-v13';
 
 const APP_SHELL = [
   './',
@@ -30,6 +30,7 @@ const APP_SHELL = [
   './config.js',
   './app.js',
   './stadiums.json',
+  './qb_traits.json',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
