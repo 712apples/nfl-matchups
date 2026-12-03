@@ -21,7 +21,7 @@
  * Location: D:\OneDrive\Code\DFS_direct\NFL\nfl-matchups\sw.js
  */
 
-const CACHE_VERSION = 'nfl-matchups-v8';
+const CACHE_VERSION = 'nfl-matchups-v9';
 
 const APP_SHELL = [
   './',

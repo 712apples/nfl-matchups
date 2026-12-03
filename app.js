@@ -148,6 +148,9 @@ const SPREAD_SLOPES = [
   { lastWeek: 8, raw: 43.0, adj: 34.1 },
   { lastWeek: Infinity, raw: 59.6, adj: 56.9 },
 ];
+// Moneyline "Value" tag: price is longer than break-even for this hit rate (66% ≈ -194).
+// Matches mid-season / season opp-adj SU so far; chalky favorites (e.g. -335) stay unmarked as Value.
+const ML_VALUE_HIT = 0.66;
 
 // Weekly overview columns. firstHigh = true means the first click lists the biggest values first;
 // short is the label used on phones.
@@ -337,6 +340,17 @@ function pct(value, digits = 1) {
 function fmtMoneyline(ml) {
   if (ml == null) return '—';
   return ml > 0 ? `+${ml}` : String(ml);
+}
+
+/**
+ * American moneyline that breaks even at a given true win rate (flat stakes, no juice beyond the ML).
+ * @param {number} hitRate - Win probability between 0 and 1 (e.g. 0.66).
+ * @returns {number|null} American odds (negative for favorites), or null if hitRate is out of range.
+ */
+function breakEvenMoneyline(hitRate) {
+  if (!(hitRate > 0) || !(hitRate < 1)) return null;
+  if (hitRate >= 0.5) return Math.round((-100 * hitRate) / (1 - hitRate));
+  return Math.round((100 * (1 - hitRate)) / hitRate);
 }
 
 /**
@@ -2353,7 +2367,18 @@ function renderOverview() {
     if (!v.pickTeam) return '';
     const ml = v.pickTeam === game.home_team ? line.home_moneyline : line.away_moneyline;
     const odds = ml == null ? '' : ` ${fmtMoneyline(ml)}`;
-    return `<span class="sub pick"><span class="name-full">Moneyline pick: </span><span class="name-short">ML </span><strong>${esc(v.pickTeam)}${esc(odds)}</strong></span>`;
+    const p = impliedProb(ml);
+    const cutoff = breakEvenMoneyline(ML_VALUE_HIT);
+    let priceChip = '';
+    if (p != null && cutoff != null) {
+      const pct = Math.round(p * 100);
+      if (p < ML_VALUE_HIT) {
+        priceChip = ` <span class="chip under" title="Implied win ${pct}% is under the ${Math.round(ML_VALUE_HIT * 100)}% break-even (about ${fmtMoneyline(cutoff)}). Price is long enough if that hit rate holds.">Value</span>`;
+      } else {
+        priceChip = ` <span class="chip even" title="Implied win ${pct}% is at or above the ${Math.round(ML_VALUE_HIT * 100)}% break-even (about ${fmtMoneyline(cutoff)}). Too short unless the pick wins more often than that.">Chalk</span>`;
+      }
+    }
+    return `<span class="sub pick"><span class="name-full">Moneyline pick: </span><span class="name-short">ML </span><strong>${esc(v.pickTeam)}${esc(odds)}</strong>${priceChip}</span>`;
   };
 
   // Phones drop the leading zero (+.031) so six columns fit.
@@ -2463,8 +2488,13 @@ function renderOverview() {
         NO -0.6 vs betting NO -1.5 picks NO to win, but the spread pick is ATL +1.5. A bigger gap is <em>not</em> a
         stronger pick: in 2017–2025 testing, spread picks won about 50% at every gap size, and 5+ point gaps won only
         about 48%, because when the estimate and the market disagree a lot, the market is usually right.</p>
-      <p><strong>Dog:</strong> the moneyline pick is the betting underdog. <strong>Won / Lost:</strong> whether the
-        moneyline pick won. <strong>ATS W / L:</strong> whether the spread pick covered.</p>
+      <p><strong>Dog:</strong> the moneyline pick is the betting underdog. <strong>Value / Chalk:</strong> the
+        moneyline pick is tagged <strong>Value</strong> when its implied win chance is under
+        ${Math.round(ML_VALUE_HIT * 100)}% (break-even about ${esc(fmtMoneyline(breakEvenMoneyline(ML_VALUE_HIT)))},
+        matching this season's mid-stretch opponent-adjusted hit rate) — e.g. -121 is Value, -335 is
+        <strong>Chalk</strong>. That does not mean the pick will win; it only means the price is long enough
+        <em>if</em> that hit rate holds. <strong>Won / Lost:</strong> whether the moneyline pick won.
+        <strong>ATS W / L:</strong> whether the spread pick covered.</p>
       <p><strong>QB-adjusted / QB change:</strong> the composite with games started by a different QB than this
         week's expected starter counting ${Math.round((snap.qb?.other_qb_weight ?? 0.25) * 100)}%, plus the typical change for a QB's first start.
         It's the same as raw for teams with one starter all season. "QB change" marks teams where it differs; open
