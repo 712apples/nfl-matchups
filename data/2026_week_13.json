@@ -2,7 +2,7 @@
  "season": 2026,
  "week": 13,
  "stats_through_week": 12,
- "generated_at": "2026-12-06T00:15:35-05:00",
+ "generated_at": "2026-12-06T18:35:26-05:00",
  "backfilled": false,
  "teams": {
   "ARI": {
@@ -5769,6 +5769,27 @@
    ],
    "CIN": [
     {
+     "gsis_id": "00-0040738",
+     "name": "Demetrius Knight Jr.",
+     "position": "WLB",
+     "group": "LB",
+     "side": "defense",
+     "status": "Out",
+     "injury": "Knee",
+     "practice": "Limited in practice",
+     "string": 1,
+     "snap_pct": 0.82,
+     "games_missed": 0,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Jack Kiser",
+      "string": 2,
+      "gsis_id": "00-0040723"
+     }
+    },
+    {
      "gsis_id": "00-0036442",
      "name": "Joe Burrow",
      "position": "QB",
@@ -5808,27 +5829,6 @@
       "name": "Dohnte Meyers",
       "string": 2,
       "gsis_id": "00-0040785"
-     }
-    },
-    {
-     "gsis_id": "00-0040738",
-     "name": "Demetrius Knight Jr.",
-     "position": "WLB",
-     "group": "LB",
-     "side": "defense",
-     "status": "Questionable",
-     "injury": "Knee",
-     "practice": "Limited in practice",
-     "string": 1,
-     "snap_pct": 0.82,
-     "games_missed": 0,
-     "reserve_since": null,
-     "return_week": null,
-     "report_week": null,
-     "next_up": {
-      "name": "Jack Kiser",
-      "string": 2,
-      "gsis_id": "00-0040723"
      }
     }
    ],
@@ -5891,27 +5891,6 @@
       "string": 3,
       "gsis_id": "00-0041342"
      }
-    },
-    {
-     "gsis_id": "00-0040663",
-     "name": "Harold Fannin Jr.",
-     "position": "TE",
-     "group": "TE",
-     "side": "offense",
-     "status": "Questionable",
-     "injury": "Concussion",
-     "practice": "Limited in practice",
-     "string": 1,
-     "snap_pct": 0.86,
-     "games_missed": 0,
-     "reserve_since": null,
-     "return_week": null,
-     "report_week": null,
-     "next_up": {
-      "name": "Blake Whiteheart",
-      "string": 2,
-      "gsis_id": "00-0038710"
-     }
     }
    ],
    "DAL": [
@@ -5934,6 +5913,69 @@
       "name": "Cobie Durant",
       "string": 1,
       "gsis_id": "00-0037839"
+     }
+    },
+    {
+     "gsis_id": "00-0038041",
+     "name": "Jake Ferguson",
+     "position": "TE",
+     "group": "TE",
+     "side": "offense",
+     "status": "Out",
+     "injury": "Knee, Ankle",
+     "practice": "Did not practice",
+     "string": 1,
+     "snap_pct": 0.56,
+     "games_missed": 3,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Brevyn Spann-Ford",
+      "string": 2,
+      "gsis_id": "00-0039530"
+     }
+    },
+    {
+     "gsis_id": "00-0038731",
+     "name": "TJ Bass",
+     "position": "RG",
+     "group": "OL",
+     "side": "offense",
+     "status": "Out",
+     "injury": "Knee",
+     "practice": "Did not practice",
+     "string": 2,
+     "snap_pct": 0.94,
+     "games_missed": 0,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Tyler Booker",
+      "string": 1,
+      "gsis_id": "00-0040007"
+     }
+    },
+    {
+     "gsis_id": "00-0040007",
+     "name": "Tyler Booker",
+     "position": "RG",
+     "group": "OL",
+     "side": "offense",
+     "status": "Questionable",
+     "injury": "Ankle",
+     "practice": "Limited in practice",
+     "string": 1,
+     "snap_pct": 0.94,
+     "games_missed": 2,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Drew Shelton",
+      "string": 2,
+      "gsis_id": "00-0040874"
      }
     }
    ],
@@ -8190,6 +8232,69 @@
       "string": 1,
       "gsis_id": "00-0034869"
      }
+    },
+    {
+     "gsis_id": "00-0037812",
+     "name": "Abraham Lucas",
+     "position": "RT",
+     "group": "OL",
+     "side": "offense",
+     "status": "Out",
+     "injury": "Ankle",
+     "practice": "Did not practice",
+     "string": 1,
+     "snap_pct": 0.92,
+     "games_missed": 1,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Josh Jones",
+      "string": 2,
+      "gsis_id": "00-0036363"
+     }
+    },
+    {
+     "gsis_id": "00-0039020",
+     "name": "Anthony Bradford",
+     "position": "RG",
+     "group": "OL",
+     "side": "offense",
+     "status": "Out",
+     "injury": "Knee",
+     "practice": "Did not practice",
+     "string": 1,
+     "snap_pct": 0.94,
+     "games_missed": 0,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Grey Zabel",
+      "string": 1,
+      "gsis_id": "00-0040639"
+     }
+    },
+    {
+     "gsis_id": "00-0032387",
+     "name": "Jarran Reed",
+     "position": "RDE",
+     "group": "DL",
+     "side": "defense",
+     "status": "Out",
+     "injury": "Toe",
+     "practice": "Did not practice",
+     "string": 1,
+     "snap_pct": 0.48,
+     "games_missed": 1,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Rylie Mills",
+      "string": 2,
+      "gsis_id": "00-0040647"
+     }
     }
    ],
    "SF": [
@@ -9503,15 +9608,15 @@
    "away_team": "CIN",
    "home_team": "CLE",
    "spread_line": -7.0,
-   "total_line": 40.5,
-   "away_moneyline": -367.0,
-   "home_moneyline": 292.0,
+   "total_line": 39.5,
+   "away_moneyline": -349.0,
+   "home_moneyline": 280.0,
    "roof": "outdoors",
    "stadium_id": "CLE00",
    "away_rest": 7,
    "home_rest": 7,
-   "away_score": null,
-   "home_score": null,
+   "away_score": 10.0,
+   "home_score": 27.0,
    "line_history": [
     {
      "time": "2026-12-02T21:26:53-05:00",
@@ -9533,6 +9638,13 @@
      "total_line": 40.5,
      "away_moneyline": -367.0,
      "home_moneyline": 292.0
+    },
+    {
+     "time": "2026-12-06T18:35:26-05:00",
+     "spread_line": -7.0,
+     "total_line": 39.5,
+     "away_moneyline": -349.0,
+     "home_moneyline": 280.0
     }
    ]
   },
@@ -9545,15 +9657,15 @@
    "away_team": "DET",
    "home_team": "ATL",
    "spread_line": -6.5,
-   "total_line": 53.5,
-   "away_moneyline": -312.0,
-   "home_moneyline": 253.0,
-   "roof": null,
+   "total_line": 54.5,
+   "away_moneyline": -318.0,
+   "home_moneyline": 258.0,
+   "roof": "closed",
    "stadium_id": "ATL97",
    "away_rest": 10,
    "home_rest": 7,
-   "away_score": null,
-   "home_score": null,
+   "away_score": 20.0,
+   "home_score": 12.0,
    "line_history": [
     {
      "time": "2026-12-02T21:26:53-05:00",
@@ -9575,6 +9687,13 @@
      "total_line": 53.5,
      "away_moneyline": -312.0,
      "home_moneyline": 253.0
+    },
+    {
+     "time": "2026-12-06T18:35:26-05:00",
+     "spread_line": -6.5,
+     "total_line": 54.5,
+     "away_moneyline": -318.0,
+     "home_moneyline": 258.0
     }
    ]
   },
@@ -9586,16 +9705,16 @@
    "gametime": "13:00",
    "away_team": "GB",
    "home_team": "NO",
-   "spread_line": -5.5,
-   "total_line": 43.5,
-   "away_moneyline": -268.0,
-   "home_moneyline": 221.0,
+   "spread_line": -6.5,
+   "total_line": 44.5,
+   "away_moneyline": -300.0,
+   "home_moneyline": 244.0,
    "roof": "dome",
    "stadium_id": "NOR00",
    "away_rest": 11,
    "home_rest": 7,
-   "away_score": null,
-   "home_score": null,
+   "away_score": 33.0,
+   "home_score": 20.0,
    "line_history": [
     {
      "time": "2026-12-02T21:26:53-05:00",
@@ -9610,6 +9729,13 @@
      "total_line": 43.5,
      "away_moneyline": -268.0,
      "home_moneyline": 221.0
+    },
+    {
+     "time": "2026-12-06T18:35:26-05:00",
+     "spread_line": -6.5,
+     "total_line": 44.5,
+     "away_moneyline": -300.0,
+     "home_moneyline": 244.0
     }
    ]
   },
@@ -9622,15 +9748,15 @@
    "away_team": "JAX",
    "home_team": "CHI",
    "spread_line": 3.0,
-   "total_line": 43.5,
-   "away_moneyline": 143.0,
-   "home_moneyline": -169.0,
+   "total_line": 42.5,
+   "away_moneyline": 145.0,
+   "home_moneyline": -173.0,
    "roof": "outdoors",
    "stadium_id": "CHI98",
    "away_rest": 7,
    "home_rest": 10,
-   "away_score": null,
-   "home_score": null,
+   "away_score": 9.0,
+   "home_score": 27.0,
    "line_history": [
     {
      "time": "2026-12-02T21:26:53-05:00",
@@ -9652,6 +9778,13 @@
      "total_line": 43.5,
      "away_moneyline": 143.0,
      "home_moneyline": -169.0
+    },
+    {
+     "time": "2026-12-06T18:35:26-05:00",
+     "spread_line": 3.0,
+     "total_line": 42.5,
+     "away_moneyline": 145.0,
+     "home_moneyline": -173.0
     }
    ]
   },
@@ -9665,14 +9798,14 @@
    "home_team": "TB",
    "spread_line": 6.0,
    "total_line": 41.5,
-   "away_moneyline": 237.0,
-   "home_moneyline": -291.0,
+   "away_moneyline": 232.0,
+   "home_moneyline": -284.0,
    "roof": "outdoors",
    "stadium_id": "TAM00",
    "away_rest": 7,
    "home_rest": 6,
-   "away_score": null,
-   "home_score": null,
+   "away_score": 12.0,
+   "home_score": 20.0,
    "line_history": [
     {
      "time": "2026-12-02T21:26:53-05:00",
@@ -9701,6 +9834,13 @@
      "total_line": 41.5,
      "away_moneyline": 237.0,
      "home_moneyline": -291.0
+    },
+    {
+     "time": "2026-12-06T18:35:26-05:00",
+     "spread_line": 6.0,
+     "total_line": 41.5,
+     "away_moneyline": 232.0,
+     "home_moneyline": -284.0
     }
    ]
   },
@@ -9712,16 +9852,16 @@
    "gametime": "13:00",
    "away_team": "SF",
    "home_team": "NYG",
-   "spread_line": -7.5,
+   "spread_line": -7.0,
    "total_line": 47.5,
-   "away_moneyline": -366.0,
-   "home_moneyline": 292.0,
+   "away_moneyline": -354.0,
+   "home_moneyline": 284.0,
    "roof": "outdoors",
    "stadium_id": "NYC01",
    "away_rest": 7,
    "home_rest": 7,
-   "away_score": null,
-   "home_score": null,
+   "away_score": 33.0,
+   "home_score": 23.0,
    "line_history": [
     {
      "time": "2026-12-02T21:26:53-05:00",
@@ -9750,6 +9890,13 @@
      "total_line": 47.5,
      "away_moneyline": -366.0,
      "home_moneyline": 292.0
+    },
+    {
+     "time": "2026-12-06T18:35:26-05:00",
+     "spread_line": -7.0,
+     "total_line": 47.5,
+     "away_moneyline": -354.0,
+     "home_moneyline": 284.0
     }
    ]
   },
@@ -9762,15 +9909,15 @@
    "away_team": "WAS",
    "home_team": "TEN",
    "spread_line": -3.5,
-   "total_line": 42.5,
-   "away_moneyline": -198.0,
-   "home_moneyline": 166.0,
+   "total_line": 41.5,
+   "away_moneyline": -207.0,
+   "home_moneyline": 173.0,
    "roof": "outdoors",
    "stadium_id": "NAS00",
    "away_rest": 7,
    "home_rest": 7,
-   "away_score": null,
-   "home_score": null,
+   "away_score": 20.0,
+   "home_score": 27.0,
    "line_history": [
     {
      "time": "2026-12-02T21:26:53-05:00",
@@ -9792,6 +9939,13 @@
      "total_line": 42.5,
      "away_moneyline": -198.0,
      "home_moneyline": 166.0
+    },
+    {
+     "time": "2026-12-06T18:35:26-05:00",
+     "spread_line": -3.5,
+     "total_line": 41.5,
+     "away_moneyline": -207.0,
+     "home_moneyline": 173.0
     }
    ]
   },
@@ -9804,9 +9958,9 @@
    "away_team": "MIA",
    "home_team": "DEN",
    "spread_line": 16.5,
-   "total_line": 36.5,
-   "away_moneyline": 960.0,
-   "home_moneyline": -1760.0,
+   "total_line": 37.5,
+   "away_moneyline": 1020.0,
+   "home_moneyline": -1940.0,
    "roof": "outdoors",
    "stadium_id": "DEN00",
    "away_rest": 7,
@@ -9834,6 +9988,13 @@
      "total_line": 36.5,
      "away_moneyline": 960.0,
      "home_moneyline": -1760.0
+    },
+    {
+     "time": "2026-12-06T18:35:26-05:00",
+     "spread_line": 16.5,
+     "total_line": 37.5,
+     "away_moneyline": 1020.0,
+     "home_moneyline": -1940.0
     }
    ]
   },
@@ -9846,9 +10007,9 @@
    "away_team": "PHI",
    "home_team": "ARI",
    "spread_line": -3.5,
-   "total_line": 37.5,
-   "away_moneyline": -204.0,
-   "home_moneyline": 170.0,
+   "total_line": 38.5,
+   "away_moneyline": -209.0,
+   "home_moneyline": 174.0,
    "roof": null,
    "stadium_id": "PHO00",
    "away_rest": 10,
@@ -9876,6 +10037,13 @@
      "total_line": 37.5,
      "away_moneyline": -204.0,
      "home_moneyline": 170.0
+    },
+    {
+     "time": "2026-12-06T18:35:26-05:00",
+     "spread_line": -3.5,
+     "total_line": 38.5,
+     "away_moneyline": -209.0,
+     "home_moneyline": 174.0
     }
    ]
   },
@@ -9889,8 +10057,8 @@
    "home_team": "NE",
    "spread_line": -8.5,
    "total_line": 44.5,
-   "away_moneyline": -459.0,
-   "home_moneyline": 356.0,
+   "away_moneyline": -462.0,
+   "home_moneyline": 358.0,
    "roof": "outdoors",
    "stadium_id": "BOS00",
    "away_rest": 10,
@@ -9918,6 +10086,13 @@
      "total_line": 44.5,
      "away_moneyline": -459.0,
      "home_moneyline": 356.0
+    },
+    {
+     "time": "2026-12-06T18:35:26-05:00",
+     "spread_line": -8.5,
+     "total_line": 44.5,
+     "away_moneyline": -462.0,
+     "home_moneyline": 358.0
     }
    ]
   },
@@ -9929,10 +10104,10 @@
    "gametime": "16:25",
    "away_team": "CAR",
    "home_team": "MIN",
-   "spread_line": 7.0,
+   "spread_line": 6.5,
    "total_line": 44.5,
-   "away_moneyline": 264.0,
-   "home_moneyline": -327.0,
+   "away_moneyline": 239.0,
+   "home_moneyline": -293.0,
    "roof": "dome",
    "stadium_id": "MIN01",
    "away_rest": 6,
@@ -9960,6 +10135,13 @@
      "total_line": 44.5,
      "away_moneyline": 264.0,
      "home_moneyline": -327.0
+    },
+    {
+     "time": "2026-12-06T18:35:26-05:00",
+     "spread_line": 6.5,
+     "total_line": 44.5,
+     "away_moneyline": 239.0,
+     "home_moneyline": -293.0
     }
    ]
   },
@@ -9971,7 +10153,7 @@
    "gametime": "20:20",
    "away_team": "HOU",
    "home_team": "PIT",
-   "spread_line": -1.5,
+   "spread_line": -2.5,
    "total_line": 36.5,
    "away_moneyline": -131.0,
    "home_moneyline": 111.0,
@@ -10002,6 +10184,13 @@
      "total_line": 36.5,
      "away_moneyline": -131.0,
      "home_moneyline": 111.0
+    },
+    {
+     "time": "2026-12-06T18:35:26-05:00",
+     "spread_line": -2.5,
+     "total_line": 36.5,
+     "away_moneyline": -131.0,
+     "home_moneyline": 111.0
     }
    ]
   },
@@ -10016,7 +10205,7 @@
    "spread_line": 7.0,
    "total_line": 51.5,
    "away_moneyline": 265.0,
-   "home_moneyline": -328.0,
+   "home_moneyline": -329.0,
    "roof": "outdoors",
    "stadium_id": "SEA00",
    "away_rest": 11,
@@ -10044,6 +10233,13 @@
      "total_line": 51.5,
      "away_moneyline": 265.0,
      "home_moneyline": -328.0
+    },
+    {
+     "time": "2026-12-06T18:35:26-05:00",
+     "spread_line": 7.0,
+     "total_line": 51.5,
+     "away_moneyline": 265.0,
+     "home_moneyline": -329.0
     }
    ]
   }
