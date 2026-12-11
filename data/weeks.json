@@ -1,7 +1,7 @@
 {
  "season": 2026,
- "current_week": 13,
- "updated_at": "2026-12-06T18:35:26-05:00",
+ "current_week": 14,
+ "updated_at": "2026-12-10T20:12:54-05:00",
  "weeks": [
   {
    "week": 2,
@@ -96,7 +96,15 @@
    "file": "2026_week_13.json",
    "stats_through_week": 12,
    "games": 14,
-   "games_final": 8,
+   "games_final": 14,
+   "backfilled": false
+  },
+  {
+   "week": 14,
+   "file": "2026_week_14.json",
+   "stats_through_week": 13,
+   "games": 15,
+   "games_final": 0,
    "backfilled": false
   }
  ]
