@@ -9935,8 +9935,8 @@
    "stadium_id": "KAN00",
    "away_rest": 11,
    "home_rest": 8,
-   "away_score": null,
-   "home_score": null,
+   "away_score": 23.0,
+   "home_score": 20.0,
    "line_history": [
     {
      "time": "2026-12-19T22:07:40-05:00",
