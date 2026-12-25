@@ -2,7 +2,7 @@
  "season": 2026,
  "week": 16,
  "stats_through_week": 15,
- "generated_at": "2026-12-23T17:45:39-05:00",
+ "generated_at": "2026-12-25T11:35:15-05:00",
  "backfilled": false,
  "teams": {
   "ARI": {
@@ -5108,7 +5108,7 @@
  },
  "injuries": {
   "report_available": true,
-  "depth_chart_date": "2026-12-23T17:01:25Z",
+  "depth_chart_date": "2026-12-24T17:01:17Z",
   "teams": {
    "ARI": [
     {
@@ -5175,6 +5175,48 @@
      }
     },
     {
+     "gsis_id": "00-0035258",
+     "name": "Hjalte Froholdt",
+     "position": "C",
+     "group": "OL",
+     "side": "offense",
+     "status": "IR",
+     "injury": "Not injury related",
+     "practice": null,
+     "string": 1,
+     "snap_pct": 0.93,
+     "games_missed": 0,
+     "reserve_since": 16,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Jon Gaines II",
+      "string": 1,
+      "gsis_id": "00-0038571"
+     }
+    },
+    {
+     "gsis_id": "00-0041113",
+     "name": "Jayden Williams",
+     "position": "RT",
+     "group": "OL",
+     "side": "offense",
+     "status": "IR",
+     "injury": "Knee",
+     "practice": null,
+     "string": 1,
+     "snap_pct": 0.6,
+     "games_missed": 0,
+     "reserve_since": 16,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Elijah Wilkinson",
+      "string": 1,
+      "gsis_id": "00-0033676"
+     }
+    },
+    {
      "gsis_id": "00-0038540",
      "name": "Paris Johnson Jr.",
      "position": "LT",
@@ -5202,7 +5244,7 @@
      "group": "DB",
      "side": "defense",
      "status": "IR",
-     "injury": "Groin",
+     "injury": "Elbow",
      "practice": null,
      "string": 3,
      "snap_pct": 0.86,
@@ -5387,30 +5429,31 @@
       "string": 1,
       "gsis_id": "00-0041494"
      }
-    },
+    }
+   ],
+   "BUF": [
     {
-     "gsis_id": "00-0039232",
-     "name": "Nate Wiggins",
-     "position": "LCB",
-     "group": "DB",
+     "gsis_id": "00-0036914",
+     "name": "Greg Rousseau",
+     "position": "WLB",
+     "group": "LB",
      "side": "defense",
-     "status": "Out last game",
-     "injury": "Concussion",
-     "practice": null,
+     "status": "Questionable",
+     "injury": "Knee",
+     "practice": "Limited in practice",
      "string": 1,
-     "snap_pct": 0.92,
-     "games_missed": 1,
+     "snap_pct": 0.71,
+     "games_missed": 2,
      "reserve_since": null,
      "return_week": null,
-     "report_week": 15,
+     "report_week": null,
      "next_up": {
-      "name": "Chidobe Awuzie",
+      "name": "Michael Hoecht",
       "string": 2,
-      "gsis_id": "00-0033548"
+      "gsis_id": "00-0035933"
      }
     }
    ],
-   "BUF": [],
    "CAR": [
     {
      "gsis_id": "00-0033284",
@@ -5494,69 +5537,6 @@
       "name": "Chau Smith-Wade",
       "string": 1,
       "gsis_id": "00-0039380"
-     }
-    },
-    {
-     "gsis_id": "00-0031610",
-     "name": "Darren Waller",
-     "position": "TE",
-     "group": "TE",
-     "side": "offense",
-     "status": "Out last game",
-     "injury": "Knee",
-     "practice": null,
-     "string": 2,
-     "snap_pct": 0.51,
-     "games_missed": 2,
-     "reserve_since": null,
-     "return_week": null,
-     "report_week": 15,
-     "next_up": {
-      "name": "Tommy Tremble",
-      "string": 1,
-      "gsis_id": "00-0037005"
-     }
-    },
-    {
-     "gsis_id": "00-0037244",
-     "name": "Devin Lloyd",
-     "position": "LILB",
-     "group": "LB",
-     "side": "defense",
-     "status": "Out last game",
-     "injury": "Groin",
-     "practice": null,
-     "string": 1,
-     "snap_pct": 0.89,
-     "games_missed": 1,
-     "reserve_since": null,
-     "return_week": null,
-     "report_week": 15,
-     "next_up": {
-      "name": "Jackson Kuwatch",
-      "string": 2,
-      "gsis_id": "00-0041119"
-     }
-    },
-    {
-     "gsis_id": "00-0037007",
-     "name": "Patrick Jones II",
-     "position": "WLB",
-     "group": "LB",
-     "side": "defense",
-     "status": "Out last game",
-     "injury": "Ankle",
-     "practice": null,
-     "string": 1,
-     "snap_pct": 0.67,
-     "games_missed": 2,
-     "reserve_since": null,
-     "return_week": null,
-     "report_week": 15,
-     "next_up": {
-      "name": "Trevis Gipson",
-      "string": 2,
-      "gsis_id": "00-0036305"
      }
     }
    ],
@@ -5644,9 +5624,107 @@
       "string": 1,
       "gsis_id": "00-0037271"
      }
+    },
+    {
+     "gsis_id": "00-0038111",
+     "name": "Kyler Gordon",
+     "position": "NB",
+     "group": "DB",
+     "side": "defense",
+     "status": "Out",
+     "injury": "Hamstring",
+     "practice": "Did not practice",
+     "string": 1,
+     "snap_pct": 0.52,
+     "games_missed": 1,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": null
+    },
+    {
+     "gsis_id": "00-0041538",
+     "name": "Dillon Thieneman",
+     "position": "SS",
+     "group": "DB",
+     "side": "defense",
+     "status": "Questionable",
+     "injury": "Concussion",
+     "practice": "Full practice",
+     "string": 1,
+     "snap_pct": 0.94,
+     "games_missed": 0,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Skyler Thomas",
+      "string": 2,
+      "gsis_id": "00-0041175"
+     }
     }
    ],
-   "CIN": [],
+   "CIN": [
+    {
+     "gsis_id": "00-0039313",
+     "name": "Swayze Bozeman",
+     "position": "SLB",
+     "group": "LB",
+     "side": "defense",
+     "status": "Out",
+     "injury": "Neck",
+     "practice": "Did not practice",
+     "string": 1,
+     "snap_pct": 0.24,
+     "games_missed": 0,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": null
+    },
+    {
+     "gsis_id": "00-0038597",
+     "name": "Chase Brown",
+     "position": "RB",
+     "group": "RB",
+     "side": "offense",
+     "status": "Questionable",
+     "injury": "Ankle",
+     "practice": "Full practice",
+     "string": 1,
+     "snap_pct": 0.69,
+     "games_missed": 0,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Samaje Perine",
+      "string": 2,
+      "gsis_id": "00-0033526"
+     }
+    },
+    {
+     "gsis_id": "00-0033523",
+     "name": "Jonathan Allen",
+     "position": "RDT",
+     "group": "DL",
+     "side": "defense",
+     "status": "Questionable",
+     "injury": "Not injury related",
+     "practice": "Did not practice",
+     "string": 1,
+     "snap_pct": 0.61,
+     "games_missed": 0,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "B.J. Hill",
+      "string": 2,
+      "gsis_id": "00-0034800"
+     }
+    }
+   ],
    "CLE": [
     {
      "gsis_id": "00-0033537",
@@ -5706,30 +5784,30 @@
       "string": 1,
       "gsis_id": "00-0040261"
      }
-    },
-    {
-     "gsis_id": "00-0040784",
-     "name": "Quinshon Judkins",
-     "position": "RB",
-     "group": "RB",
-     "side": "offense",
-     "status": "Out last game",
-     "injury": "Concussion",
-     "practice": null,
-     "string": 1,
-     "snap_pct": 0.53,
-     "games_missed": 2,
-     "reserve_since": null,
-     "return_week": null,
-     "report_week": 15,
-     "next_up": {
-      "name": "Dylan Sampson",
-      "string": 2,
-      "gsis_id": "00-0040162"
-     }
     }
    ],
    "DAL": [
+    {
+     "gsis_id": "00-0038041",
+     "name": "Jake Ferguson",
+     "position": "TE",
+     "group": "TE",
+     "side": "offense",
+     "status": "IR",
+     "injury": "Knee, Ankle",
+     "practice": null,
+     "string": 1,
+     "snap_pct": 0.56,
+     "games_missed": 5,
+     "reserve_since": 16,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Brevyn Spann-Ford",
+      "string": 1,
+      "gsis_id": "00-0039530"
+     }
+    },
     {
      "gsis_id": "00-0038731",
      "name": "TJ Bass",
@@ -5739,7 +5817,7 @@
      "status": "IR",
      "injury": "Knee",
      "practice": null,
-     "string": 2,
+     "string": 3,
      "snap_pct": 0.94,
      "games_missed": 2,
      "reserve_since": 13,
@@ -5790,9 +5868,93 @@
      "return_week": 12,
      "report_week": null,
      "next_up": {
-      "name": "Jonathon Cooper",
+      "name": "Que Robinson",
+      "string": 2,
+      "gsis_id": "00-0040168"
+     }
+    },
+    {
+     "gsis_id": "00-0031898",
+     "name": "Alex Singleton",
+     "position": "LILB",
+     "group": "LB",
+     "side": "defense",
+     "status": "Out",
+     "injury": "Ankle",
+     "practice": "Did not practice",
+     "string": 1,
+     "snap_pct": 0.94,
+     "games_missed": 0,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Jordan Turner",
+      "string": 2,
+      "gsis_id": "00-0040634"
+     }
+    },
+    {
+     "gsis_id": "00-0036952",
+     "name": "Jonathon Cooper",
+     "position": "WLB",
+     "group": "LB",
+     "side": "defense",
+     "status": "Out",
+     "injury": "Ankle",
+     "practice": "Did not practice",
+     "string": 1,
+     "snap_pct": 0.55,
+     "games_missed": 1,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Que Robinson",
+      "string": 2,
+      "gsis_id": "00-0040168"
+     }
+    },
+    {
+     "gsis_id": "00-0034847",
+     "name": "Mike McGlinchey",
+     "position": "RT",
+     "group": "OL",
+     "side": "offense",
+     "status": "Questionable",
+     "injury": "Ankle",
+     "practice": "Full practice",
+     "string": 1,
+     "snap_pct": 0.94,
+     "games_missed": 0,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Alex Palczewski",
+      "string": 2,
+      "gsis_id": "00-0038796"
+     }
+    },
+    {
+     "gsis_id": "00-0035763",
+     "name": "Malcolm Roach",
+     "position": "RDE",
+     "group": "DL",
+     "side": "defense",
+     "status": "Questionable",
+     "injury": "Illness",
+     "practice": "Did not practice",
+     "string": 2,
+     "snap_pct": 0.57,
+     "games_missed": 0,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Tyler Onyedim",
       "string": 1,
-      "gsis_id": "00-0036952"
+      "gsis_id": "00-0041552"
      }
     }
    ],
@@ -5943,48 +6105,6 @@
       "string": 1,
       "gsis_id": "00-0033294"
      }
-    },
-    {
-     "gsis_id": "00-0041439",
-     "name": "Blake Miller",
-     "position": "RT",
-     "group": "OL",
-     "side": "offense",
-     "status": "Out last game",
-     "injury": "Knee",
-     "practice": null,
-     "string": 1,
-     "snap_pct": 0.92,
-     "games_missed": 1,
-     "reserve_since": null,
-     "return_week": null,
-     "report_week": 15,
-     "next_up": {
-      "name": "Larry Borom",
-      "string": 1,
-      "gsis_id": "00-0036905"
-     }
-    },
-    {
-     "gsis_id": "00-0037414",
-     "name": "Devin Cochran",
-     "position": "RT",
-     "group": "OL",
-     "side": "offense",
-     "status": "Out last game",
-     "injury": "Knee",
-     "practice": null,
-     "string": 1,
-     "snap_pct": 0.92,
-     "games_missed": 1,
-     "reserve_since": null,
-     "return_week": null,
-     "report_week": 15,
-     "next_up": {
-      "name": "Larry Borom",
-      "string": 1,
-      "gsis_id": "00-0036905"
-     }
     }
    ],
    "GB": [
@@ -6055,7 +6175,7 @@
      "side": "defense",
      "status": "IR",
      "injury": "Groin",
-     "practice": null,
+     "practice": "Limited in practice",
      "string": 1,
      "snap_pct": null,
      "games_missed": 14,
@@ -6083,6 +6203,27 @@
       "name": "Isaiah McDuffie",
       "string": 1,
       "gsis_id": "00-0036658"
+     }
+    },
+    {
+     "gsis_id": "00-0041470",
+     "name": "Brandon Cisse",
+     "position": "RCB",
+     "group": "DB",
+     "side": "defense",
+     "status": "Out",
+     "injury": "Ankle",
+     "practice": "Did not practice",
+     "string": 1,
+     "snap_pct": 0.79,
+     "games_missed": 1,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Carrington Valentine",
+      "string": 2,
+      "gsis_id": "00-0038408"
      }
     }
    ],
@@ -6117,16 +6258,16 @@
      "status": "IR",
      "injury": "Groin",
      "practice": null,
-     "string": 2,
+     "string": 3,
      "snap_pct": 0.94,
      "games_missed": 6,
      "reserve_since": 11,
      "return_week": 15,
      "report_week": null,
      "next_up": {
-      "name": "Henry To'oTo'o",
-      "string": 1,
-      "gsis_id": "00-0038599"
+      "name": "Kenneth Murray Jr.",
+      "string": 2,
+      "gsis_id": "00-0036441"
      }
     },
     {
@@ -6148,6 +6289,69 @@
       "name": "Jake Hansen",
       "string": 1,
       "gsis_id": "00-0037457"
+     }
+    },
+    {
+     "gsis_id": "00-0038131",
+     "name": "Ed Ingram",
+     "position": "RG",
+     "group": "OL",
+     "side": "offense",
+     "status": "Out",
+     "injury": "Ankle",
+     "practice": "Did not practice",
+     "string": 1,
+     "snap_pct": 0.9,
+     "games_missed": 1,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Febechi Nwaiwu",
+      "string": 2,
+      "gsis_id": "00-0041559"
+     }
+    },
+    {
+     "gsis_id": "00-0036883",
+     "name": "Tommy Togiai",
+     "position": "LDT",
+     "group": "DL",
+     "side": "defense",
+     "status": "Out",
+     "injury": "Hip",
+     "practice": "Did not practice",
+     "string": 1,
+     "snap_pct": 0.66,
+     "games_missed": 0,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Kayden McDonald",
+      "string": 2,
+      "gsis_id": "00-0041440"
+     }
+    },
+    {
+     "gsis_id": "00-0038599",
+     "name": "Henry To'oTo'o",
+     "position": "MLB",
+     "group": "LB",
+     "side": "defense",
+     "status": "Out",
+     "injury": "Hand, Shoulder",
+     "practice": "Did not practice",
+     "string": 1,
+     "snap_pct": 0.95,
+     "games_missed": 0,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Kenneth Murray Jr.",
+      "string": 2,
+      "gsis_id": "00-0036441"
      }
     }
    ],
@@ -6181,7 +6385,7 @@
      "side": "defense",
      "status": "IR",
      "injury": "Knee",
-     "practice": null,
+     "practice": "Full practice",
      "string": 3,
      "snap_pct": 0.92,
      "games_missed": 6,
@@ -6234,6 +6438,27 @@
       "name": "Cam Taylor-Britt",
       "string": 1,
       "gsis_id": "00-0037753"
+     }
+    },
+    {
+     "gsis_id": "00-0040139",
+     "name": "Justin Walley",
+     "position": "NB",
+     "group": "DB",
+     "side": "defense",
+     "status": "Out",
+     "injury": "Concussion",
+     "practice": "Did not practice",
+     "string": 1,
+     "snap_pct": 0.75,
+     "games_missed": 0,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Kapena Gushiken",
+      "string": 2,
+      "gsis_id": "00-0040928"
      }
     }
    ],
@@ -6310,7 +6535,7 @@
      "status": "IR",
      "injury": "Elbow",
      "practice": null,
-     "string": 3,
+     "string": 4,
      "snap_pct": 0.81,
      "games_missed": 7,
      "reserve_since": 9,
@@ -6341,27 +6566,6 @@
       "name": "Jourdan Lewis",
       "string": 1,
       "gsis_id": "00-0033928"
-     }
-    },
-    {
-     "gsis_id": "00-0036971",
-     "name": "Trevor Lawrence",
-     "position": "QB",
-     "group": "QB",
-     "side": "offense",
-     "status": "Out last game",
-     "injury": "Concussion",
-     "practice": null,
-     "string": 1,
-     "snap_pct": 0.97,
-     "games_missed": 1,
-     "reserve_since": null,
-     "return_week": null,
-     "report_week": 15,
-     "next_up": {
-      "name": "Quinn Ewers",
-      "string": 2,
-      "gsis_id": "00-0040234"
      }
     }
    ],
@@ -6414,7 +6618,7 @@
      "side": "offense",
      "status": "IR",
      "injury": "Hamstring",
-     "practice": null,
+     "practice": "Did not practice",
      "string": 2,
      "snap_pct": 0.74,
      "games_missed": 8,
@@ -6510,6 +6714,48 @@
       "string": 1,
       "gsis_id": "00-0039772"
      }
+    },
+    {
+     "gsis_id": "00-0039774",
+     "name": "Omar Speights",
+     "position": "RILB",
+     "group": "LB",
+     "side": "defense",
+     "status": "Out",
+     "injury": "Knee",
+     "practice": "Did not practice",
+     "string": 1,
+     "snap_pct": 0.4,
+     "games_missed": 2,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Shaun Dolac",
+      "string": 2,
+      "gsis_id": "00-0040613"
+     }
+    },
+    {
+     "gsis_id": "00-0033868",
+     "name": "Myles Garrett",
+     "position": "SLB",
+     "group": "LB",
+     "side": "defense",
+     "status": "Questionable",
+     "injury": "Knee",
+     "practice": "Limited in practice",
+     "string": 1,
+     "snap_pct": 0.6,
+     "games_missed": 0,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Wesley Bailey",
+      "string": 2,
+      "gsis_id": "00-0041404"
+     }
     }
    ],
    "LAC": [
@@ -6553,27 +6799,6 @@
       "name": "Kayode Awosika",
       "string": 1,
       "gsis_id": "00-0036736"
-     }
-    },
-    {
-     "gsis_id": "00-0038553",
-     "name": "Daiyan Henley",
-     "position": "LILB",
-     "group": "LB",
-     "side": "defense",
-     "status": "Out last game",
-     "injury": "Knee",
-     "practice": null,
-     "string": 1,
-     "snap_pct": 0.87,
-     "games_missed": 5,
-     "reserve_since": null,
-     "return_week": null,
-     "report_week": 15,
-     "next_up": {
-      "name": "Troy Dye",
-      "string": 2,
-      "gsis_id": "00-0036338"
      }
     }
    ],
@@ -6747,27 +6972,6 @@
       "string": 1,
       "gsis_id": "00-0039383"
      }
-    },
-    {
-     "gsis_id": "00-0040182",
-     "name": "Dante Trader Jr.",
-     "position": "SS",
-     "group": "DB",
-     "side": "defense",
-     "status": "Out last game",
-     "injury": "Groin, Quadricep",
-     "practice": null,
-     "string": 1,
-     "snap_pct": 0.8,
-     "games_missed": 1,
-     "reserve_since": null,
-     "return_week": null,
-     "report_week": 15,
-     "next_up": {
-      "name": "Zayne Anderson",
-      "string": 2,
-      "gsis_id": "00-0036677"
-     }
     }
    ],
    "MIN": [
@@ -6778,8 +6982,8 @@
      "group": "TE",
      "side": "offense",
      "status": "IR",
-     "injury": null,
-     "practice": null,
+     "injury": "Biceps",
+     "practice": "Limited in practice",
      "string": 4,
      "snap_pct": 0.55,
      "games_missed": 11,
@@ -6829,9 +7033,51 @@
      "return_week": null,
      "report_week": null,
      "next_up": {
-      "name": "Kyle Van Noy",
-      "string": 1,
-      "gsis_id": "00-0031360"
+      "name": "Jake Golday",
+      "string": 2,
+      "gsis_id": "00-0041495"
+     }
+    },
+    {
+     "gsis_id": "00-0031360",
+     "name": "Kyle Van Noy",
+     "position": "WLB",
+     "group": "LB",
+     "side": "defense",
+     "status": "Out",
+     "injury": "Hamstring",
+     "practice": "Did not practice",
+     "string": 1,
+     "snap_pct": 0.4,
+     "games_missed": 0,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Jake Golday",
+      "string": 2,
+      "gsis_id": "00-0041495"
+     }
+    },
+    {
+     "gsis_id": "00-0035795",
+     "name": "James Pierre",
+     "position": "RCB",
+     "group": "DB",
+     "side": "defense",
+     "status": "Questionable",
+     "injury": "Concussion",
+     "practice": "Full practice",
+     "string": 1,
+     "snap_pct": 0.59,
+     "games_missed": 0,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Zemaiah Vaughn",
+      "string": 2,
+      "gsis_id": "00-0040507"
      }
     }
    ],
@@ -6877,94 +7123,9 @@
       "string": 1,
       "gsis_id": "00-0034417"
      }
-    },
-    {
-     "gsis_id": "00-0039851",
-     "name": "Drake Maye",
-     "position": "QB",
-     "group": "QB",
-     "side": "offense",
-     "status": "Out last game",
-     "injury": "Fibula",
-     "practice": null,
-     "string": 3,
-     "snap_pct": 0.88,
-     "games_missed": 4,
-     "reserve_since": null,
-     "return_week": null,
-     "report_week": 15,
-     "next_up": {
-      "name": "Tommy DeVito",
-      "string": 1,
-      "gsis_id": "00-0038476"
-     }
     }
    ],
-   "NO": [
-    {
-     "gsis_id": "00-0040743",
-     "name": "Tyler Shough",
-     "position": "QB",
-     "group": "QB",
-     "side": "offense",
-     "status": "Out last game",
-     "injury": "Shoulder",
-     "practice": null,
-     "string": 1,
-     "snap_pct": 0.99,
-     "games_missed": 3,
-     "reserve_since": null,
-     "return_week": null,
-     "report_week": 15,
-     "next_up": {
-      "name": "Spencer Rattler",
-      "string": 2,
-      "gsis_id": "00-0039376"
-     }
-    },
-    {
-     "gsis_id": "00-0036927",
-     "name": "Pete Werner",
-     "position": "RILB",
-     "group": "LB",
-     "side": "defense",
-     "status": "Out last game",
-     "injury": "Hamstring",
-     "practice": null,
-     "string": 1,
-     "snap_pct": 0.69,
-     "games_missed": 1,
-     "reserve_since": null,
-     "return_week": null,
-     "report_week": 15,
-     "next_up": {
-      "name": "Danny Stutsman",
-      "string": 2,
-      "gsis_id": "00-0040155"
-     }
-    },
-    {
-     "gsis_id": "00-0037250",
-     "name": "Martin Emerson",
-     "position": "RCB",
-     "group": "DB",
-     "side": "defense",
-     "status": "Out last game",
-     "injury": "Shin",
-     "practice": null,
-     "string": 1,
-     "snap_pct": 0.57,
-     "games_missed": 3,
-     "reserve_since": null,
-     "return_week": null,
-     "report_week": 15,
-     "next_up": {
-      "name": "Quincy Riley",
-      "string": 2,
-      "gsis_id": "00-0040166"
-     }
-    }
-   ],
+   "NO": [],
    "NYG": [
     {
      "gsis_id": "00-0040691",
@@ -7091,44 +7252,6 @@
       "string": 1,
       "gsis_id": "00-0036937"
      }
-    },
-    {
-     "gsis_id": "00-0036309",
-     "name": "Darnell Mooney",
-     "position": "WR",
-     "group": "WR",
-     "side": "offense",
-     "status": "Out last game",
-     "injury": "Knee",
-     "practice": null,
-     "string": 1,
-     "snap_pct": 0.57,
-     "games_missed": 1,
-     "reserve_since": null,
-     "return_week": null,
-     "report_week": 15,
-     "next_up": null
-    },
-    {
-     "gsis_id": "00-0041505",
-     "name": "Francis Mauigoa",
-     "position": "RG",
-     "group": "OL",
-     "side": "offense",
-     "status": "Out last game",
-     "injury": "Shoulder",
-     "practice": null,
-     "string": 1,
-     "snap_pct": 1.0,
-     "games_missed": 1,
-     "reserve_since": null,
-     "return_week": null,
-     "report_week": 15,
-     "next_up": {
-      "name": "Josh Sills",
-      "string": 2,
-      "gsis_id": "00-0037138"
-     }
     }
    ],
    "NYJ": [],
@@ -7155,6 +7278,27 @@
      }
     },
     {
+     "gsis_id": "00-0039398",
+     "name": "Joe Milton III",
+     "position": "QB",
+     "group": "QB",
+     "side": "offense",
+     "status": "IR",
+     "injury": "Ankle",
+     "practice": "Did not practice",
+     "string": 1,
+     "snap_pct": 0.94,
+     "games_missed": 0,
+     "reserve_since": 16,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Tanner McKee",
+      "string": 1,
+      "gsis_id": "00-0038400"
+     }
+    },
+    {
      "gsis_id": "00-0038393",
      "name": "Dontayvion Wicks",
      "position": "WR",
@@ -7169,11 +7313,7 @@
      "reserve_since": 11,
      "return_week": 15,
      "report_week": null,
-     "next_up": {
-      "name": "Darius Cooper",
-      "string": 1,
-      "gsis_id": "00-0040024"
-     }
+     "next_up": null
     },
     {
      "gsis_id": "00-0039740",
@@ -7216,6 +7356,86 @@
       "string": 1,
       "gsis_id": "00-0039826"
      }
+    },
+    {
+     "gsis_id": "00-0040024",
+     "name": "Darius Cooper",
+     "position": "WR",
+     "group": "WR",
+     "side": "offense",
+     "status": "Out",
+     "injury": "Knee",
+     "practice": "Did not practice",
+     "string": 1,
+     "snap_pct": 0.68,
+     "games_missed": 1,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": null
+    },
+    {
+     "gsis_id": "00-0037079",
+     "name": "Riq Woolen",
+     "position": "LCB",
+     "group": "DB",
+     "side": "defense",
+     "status": "Out",
+     "injury": "Quadricep",
+     "practice": "Limited in practice",
+     "string": 2,
+     "snap_pct": 0.94,
+     "games_missed": 2,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Jonathan Jones",
+      "string": 1,
+      "gsis_id": "00-0032580"
+     }
+    },
+    {
+     "gsis_id": "00-0038386",
+     "name": "Jalen Carter",
+     "position": "NT",
+     "group": "DL",
+     "side": "defense",
+     "status": "Questionable",
+     "injury": "Neck",
+     "practice": "Did not practice",
+     "string": 1,
+     "snap_pct": 0.78,
+     "games_missed": 0,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Zion Wilson",
+      "string": 2,
+      "gsis_id": "00-0041540"
+     }
+    },
+    {
+     "gsis_id": "00-0032580",
+     "name": "Jonathan Jones",
+     "position": "LCB",
+     "group": "DB",
+     "side": "defense",
+     "status": "Questionable",
+     "injury": "Ankle",
+     "practice": "Limited in practice",
+     "string": 1,
+     "snap_pct": 0.3,
+     "games_missed": 0,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Mac McWilliams",
+      "string": 3,
+      "gsis_id": "00-0040071"
+     }
     }
    ],
    "PIT": [
@@ -7226,7 +7446,7 @@
      "group": "OL",
      "side": "offense",
      "status": "IR",
-     "injury": null,
+     "injury": "Ankle",
      "practice": null,
      "string": 4,
      "snap_pct": 0.93,
@@ -7239,6 +7459,23 @@
       "string": 1,
       "gsis_id": "00-0038645"
      }
+    },
+    {
+     "gsis_id": "00-0039110",
+     "name": "Keeanu Benton",
+     "position": "NT",
+     "group": "DL",
+     "side": "defense",
+     "status": "IR",
+     "injury": "Ankle",
+     "practice": null,
+     "string": 1,
+     "snap_pct": 0.61,
+     "games_missed": 0,
+     "reserve_since": 16,
+     "return_week": null,
+     "report_week": null,
+     "next_up": null
     }
    ],
    "SEA": [
@@ -7251,7 +7488,7 @@
      "status": "IR",
      "injury": "Elbow",
      "practice": null,
-     "string": 3,
+     "string": 4,
      "snap_pct": 0.97,
      "games_missed": 4,
      "reserve_since": 13,
@@ -7282,6 +7519,48 @@
       "name": "Grey Zabel",
       "string": 1,
       "gsis_id": "00-0040639"
+     }
+    },
+    {
+     "gsis_id": "00-0039165",
+     "name": "Zach Charbonnet",
+     "position": "RB",
+     "group": "RB",
+     "side": "offense",
+     "status": "Out",
+     "injury": "Concussion",
+     "practice": "Did not practice",
+     "string": 1,
+     "snap_pct": 0.58,
+     "games_missed": 0,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Emanuel Wilson",
+      "string": 2,
+      "gsis_id": "00-0038797"
+     }
+    },
+    {
+     "gsis_id": "00-0037137",
+     "name": "Josh Jobe",
+     "position": "RCB",
+     "group": "DB",
+     "side": "defense",
+     "status": "Out",
+     "injury": "Knee",
+     "practice": "Did not practice",
+     "string": 1,
+     "snap_pct": 0.95,
+     "games_missed": 0,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Trevon Diggs",
+      "string": 2,
+      "gsis_id": "00-0036361"
      }
     }
    ],
@@ -7327,30 +7606,51 @@
       "string": 1,
       "gsis_id": "00-0040185"
      }
-    },
-    {
-     "gsis_id": "00-0036563",
-     "name": "Deommodore Lenoir",
-     "position": "RCB",
-     "group": "DB",
-     "side": "defense",
-     "status": "Out last game",
-     "injury": "Knee",
-     "practice": null,
-     "string": 1,
-     "snap_pct": 0.93,
-     "games_missed": 1,
-     "reserve_since": null,
-     "return_week": null,
-     "report_week": 15,
-     "next_up": {
-      "name": "Nate Hobbs",
-      "string": 2,
-      "gsis_id": "00-0036871"
-     }
     }
    ],
    "TB": [
+    {
+     "gsis_id": "00-0036406",
+     "name": "Tristan Wirfs",
+     "position": "LT",
+     "group": "OL",
+     "side": "offense",
+     "status": "IR",
+     "injury": "Toe",
+     "practice": null,
+     "string": 1,
+     "snap_pct": 0.99,
+     "games_missed": 0,
+     "reserve_since": 16,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Benjamin Chukwuma",
+      "string": 1,
+      "gsis_id": "00-0040417"
+     }
+    },
+    {
+     "gsis_id": "00-0034773",
+     "name": "Vita Vea",
+     "position": "NT",
+     "group": "DL",
+     "side": "defense",
+     "status": "IR",
+     "injury": "Not injury related",
+     "practice": null,
+     "string": 1,
+     "snap_pct": 0.7,
+     "games_missed": 0,
+     "reserve_since": 16,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Elijah Simmons",
+      "string": 1,
+      "gsis_id": "00-0040384"
+     }
+    },
     {
      "gsis_id": "00-0040747",
      "name": "Benjamin Morrison",
@@ -7370,48 +7670,6 @@
       "name": "Jacob Parrish",
       "string": 1,
       "gsis_id": "00-0040143"
-     }
-    },
-    {
-     "gsis_id": "00-0039361",
-     "name": "Bucky Irving",
-     "position": "RB",
-     "group": "RB",
-     "side": "offense",
-     "status": "Out last game",
-     "injury": "Ankle",
-     "practice": null,
-     "string": 1,
-     "snap_pct": 0.66,
-     "games_missed": 1,
-     "reserve_since": null,
-     "return_week": null,
-     "report_week": 15,
-     "next_up": {
-      "name": "Sean Tucker",
-      "string": 2,
-      "gsis_id": "00-0038951"
-     }
-    },
-    {
-     "gsis_id": "00-0036411",
-     "name": "Antoine Winfield Jr.",
-     "position": "FS",
-     "group": "DB",
-     "side": "defense",
-     "status": "Out last game",
-     "injury": "Ankle",
-     "practice": null,
-     "string": 1,
-     "snap_pct": 0.89,
-     "games_missed": 5,
-     "reserve_since": null,
-     "return_week": null,
-     "report_week": 15,
-     "next_up": {
-      "name": "Ifeatu Melifonwu",
-      "string": 2,
-      "gsis_id": "00-0036993"
      }
     }
    ],
@@ -7521,6 +7779,86 @@
       "name": "Shy Tuttle",
       "string": 1,
       "gsis_id": "00-0035409"
+     }
+    },
+    {
+     "gsis_id": "00-0037742",
+     "name": "Treylon Burks",
+     "position": "WR",
+     "group": "WR",
+     "side": "offense",
+     "status": "Out",
+     "injury": "Quadricep",
+     "practice": "Did not practice",
+     "string": 1,
+     "snap_pct": 0.62,
+     "games_missed": 0,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": null
+    },
+    {
+     "gsis_id": "00-0035279",
+     "name": "Charles Omenihu",
+     "position": "LDE",
+     "group": "DL",
+     "side": "defense",
+     "status": "Out",
+     "injury": "Calf",
+     "practice": "Did not practice",
+     "string": 1,
+     "snap_pct": 0.58,
+     "games_missed": 2,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Jer'Zhan Newton",
+      "string": 2,
+      "gsis_id": "00-0039906"
+     }
+    },
+    {
+     "gsis_id": "00-0039149",
+     "name": "Quan Martin",
+     "position": "FS",
+     "group": "DB",
+     "side": "defense",
+     "status": "Out",
+     "injury": "Groin",
+     "practice": "Did not practice",
+     "string": 2,
+     "snap_pct": 0.58,
+     "games_missed": 0,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Jeremy Reaves",
+      "string": 1,
+      "gsis_id": "00-0034465"
+     }
+    },
+    {
+     "gsis_id": "00-0034302",
+     "name": "Frankie Luvu",
+     "position": "LILB",
+     "group": "LB",
+     "side": "defense",
+     "status": "Questionable",
+     "injury": "Ankle, Hand",
+     "practice": "Limited in practice",
+     "string": 1,
+     "snap_pct": 0.94,
+     "games_missed": 0,
+     "reserve_since": null,
+     "return_week": null,
+     "report_week": null,
+     "next_up": {
+      "name": "Jordan Magee",
+      "string": 2,
+      "gsis_id": "00-0039368"
      }
     }
    ]
@@ -7632,7 +7970,7 @@
       "epa_per_play": -0.3101
      }
     ],
-    "epa_per_play_rank": 19
+    "epa_per_play_rank": 20
    },
    "BUF": {
     "starter": "Josh Allen",
@@ -7702,7 +8040,7 @@
       "epa_per_play": -0.1916
      }
     ],
-    "epa_per_play_rank": 9
+    "epa_per_play_rank": 10
    },
    "CIN": {
     "starter": "Joe Burrow",
@@ -7747,7 +8085,7 @@
       "epa_per_play": -0.0416
      }
     ],
-    "epa_per_play_rank": 13
+    "epa_per_play_rank": 14
    },
    "DAL": {
     "starter": "Dak Prescott",
@@ -7787,7 +8125,7 @@
       "epa_per_play": 0.0112
      }
     ],
-    "epa_per_play_rank": 15
+    "epa_per_play_rank": 16
    },
    "DET": {
     "starter": "Jared Goff",
@@ -7827,7 +8165,7 @@
       "epa_per_play": 0.0449
      }
     ],
-    "epa_per_play_rank": 12
+    "epa_per_play_rank": 13
    },
    "HOU": {
     "starter": "C.J. Stroud",
@@ -7847,7 +8185,7 @@
       "epa_per_play": 0.0193
      }
     ],
-    "epa_per_play_rank": 14
+    "epa_per_play_rank": 15
    },
    "IND": {
     "starter": "Anthony Richardson",
@@ -7875,19 +8213,16 @@
     "epa_per_play_rank": 25
    },
    "JAX": {
-    "starter": "Quinn Ewers",
-    "starter_id": "00-0040234",
-    "weather_tier": "neutral",
-    "starter_games": 0,
+    "starter": "Trevor Lawrence",
+    "starter_id": "00-0036971",
+    "weather_tier": "weather_proof",
+    "starter_games": 14,
     "games": 14,
-    "changed": true,
-    "replaced": {
-     "name": "Trevor Lawrence",
-     "status": "Out last game"
-    },
-    "switch": "backup_for_starter",
-    "switch_adj": -0.098,
-    "epa_per_play": -0.0195,
+    "changed": false,
+    "replaced": null,
+    "switch": null,
+    "switch_adj": 0.0,
+    "epa_per_play": 0.0785,
     "by_qb": [
      {
       "name": "Trevor Lawrence",
@@ -7895,7 +8230,7 @@
       "epa_per_play": 0.0785
      }
     ],
-    "epa_per_play_rank": 22
+    "epa_per_play_rank": 9
    },
    "KC": {
     "starter": "Patrick Mahomes",
@@ -8065,7 +8400,7 @@
       "epa_per_play": 0.0413
      }
     ],
-    "epa_per_play_rank": 20
+    "epa_per_play_rank": 21
    },
    "NO": {
     "starter": "Spencer Rattler",
@@ -8090,7 +8425,7 @@
       "epa_per_play": -0.0513
      }
     ],
-    "epa_per_play_rank": 21
+    "epa_per_play_rank": 22
    },
    "NYG": {
     "starter": "J.J. McCarthy",
@@ -8120,7 +8455,7 @@
       "epa_per_play": 0.0653
      }
     ],
-    "epa_per_play_rank": 11
+    "epa_per_play_rank": 12
    },
    "NYJ": {
     "starter": "Geno Smith",
@@ -8140,7 +8475,7 @@
       "epa_per_play": -0.0026
      }
     ],
-    "epa_per_play_rank": 16
+    "epa_per_play_rank": 17
    },
    "PHI": {
     "starter": "Joe Milton III",
@@ -8220,7 +8555,7 @@
       "epa_per_play": -0.0485
      }
     ],
-    "epa_per_play_rank": 10
+    "epa_per_play_rank": 11
    },
    "SF": {
     "starter": "Brock Purdy",
@@ -8290,7 +8625,7 @@
       "epa_per_play": -0.007
      }
     ],
-    "epa_per_play_rank": 17
+    "epa_per_play_rank": 18
    },
    "WAS": {
     "starter": "Jayden Daniels",
@@ -8315,7 +8650,7 @@
       "epa_per_play": -0.1436
      }
     ],
-    "epa_per_play_rank": 18
+    "epa_per_play_rank": 19
    }
   }
  },
@@ -8328,16 +8663,16 @@
    "gametime": "20:15",
    "away_team": "HOU",
    "home_team": "PHI",
-   "spread_line": -7.0,
+   "spread_line": -6.5,
    "total_line": 35.5,
-   "away_moneyline": -350.0,
-   "home_moneyline": 281.0,
+   "away_moneyline": -287.0,
+   "home_moneyline": 235.0,
    "roof": "outdoors",
    "stadium_id": "PHI00",
    "away_rest": 4,
    "home_rest": 5,
-   "away_score": null,
-   "home_score": null,
+   "away_score": 17.0,
+   "home_score": 13.0,
    "line_history": [
     {
      "time": "2026-12-22T18:23:38-05:00",
@@ -8352,6 +8687,13 @@
      "total_line": 35.5,
      "away_moneyline": -350.0,
      "home_moneyline": 281.0
+    },
+    {
+     "time": "2026-12-25T11:35:15-05:00",
+     "spread_line": -6.5,
+     "total_line": 35.5,
+     "away_moneyline": -287.0,
+     "home_moneyline": 235.0
     }
    ]
   },
@@ -8364,9 +8706,9 @@
    "away_team": "GB",
    "home_team": "CHI",
    "spread_line": 3.5,
-   "total_line": 48.5,
-   "away_moneyline": 148.0,
-   "home_moneyline": -176.0,
+   "total_line": 47.5,
+   "away_moneyline": 151.0,
+   "home_moneyline": -180.0,
    "roof": "outdoors",
    "stadium_id": "CHI98",
    "away_rest": 5,
@@ -8387,6 +8729,13 @@
      "total_line": 48.5,
      "away_moneyline": 148.0,
      "home_moneyline": -176.0
+    },
+    {
+     "time": "2026-12-25T11:35:15-05:00",
+     "spread_line": 3.5,
+     "total_line": 47.5,
+     "away_moneyline": 151.0,
+     "home_moneyline": -180.0
     }
    ]
   },
@@ -8400,8 +8749,8 @@
    "home_team": "DEN",
    "spread_line": -3.0,
    "total_line": 52.5,
-   "away_moneyline": -172.0,
-   "home_moneyline": 145.0,
+   "away_moneyline": -178.0,
+   "home_moneyline": 149.0,
    "roof": "outdoors",
    "stadium_id": "DEN00",
    "away_rest": 6,
@@ -8422,6 +8771,13 @@
      "total_line": 52.5,
      "away_moneyline": -172.0,
      "home_moneyline": 145.0
+    },
+    {
+     "time": "2026-12-25T11:35:15-05:00",
+     "spread_line": -3.0,
+     "total_line": 52.5,
+     "away_moneyline": -178.0,
+     "home_moneyline": 149.0
     }
    ]
   },
@@ -8434,9 +8790,9 @@
    "away_team": "LA",
    "home_team": "SEA",
    "spread_line": 3.5,
-   "total_line": 40.5,
-   "away_moneyline": 162.0,
-   "home_moneyline": -193.0,
+   "total_line": 38.5,
+   "away_moneyline": 168.0,
+   "home_moneyline": -201.0,
    "roof": "outdoors",
    "stadium_id": "SEA00",
    "away_rest": 5,
@@ -8457,6 +8813,13 @@
      "total_line": 40.5,
      "away_moneyline": 162.0,
      "home_moneyline": -193.0
+    },
+    {
+     "time": "2026-12-25T11:35:15-05:00",
+     "spread_line": 3.5,
+     "total_line": 38.5,
+     "away_moneyline": 168.0,
+     "home_moneyline": -201.0
     }
    ]
   },
@@ -8468,14 +8831,14 @@
    "gametime": "16:30",
    "away_team": "CIN",
    "home_team": "IND",
-   "spread_line": -7.0,
+   "spread_line": -7.5,
    "total_line": 53.5,
-   "away_moneyline": -331.0,
-   "home_moneyline": 267.0,
+   "away_moneyline": -398.0,
+   "home_moneyline": 315.0,
    "roof": null,
    "stadium_id": "IND00",
-   "away_rest": 7,
-   "home_rest": 7,
+   "away_rest": 6,
+   "home_rest": 6,
    "away_score": null,
    "home_score": null,
    "line_history": [
@@ -8492,6 +8855,13 @@
      "total_line": 53.5,
      "away_moneyline": -331.0,
      "home_moneyline": 267.0
+    },
+    {
+     "time": "2026-12-25T11:35:15-05:00",
+     "spread_line": -7.5,
+     "total_line": 53.5,
+     "away_moneyline": -398.0,
+     "home_moneyline": 315.0
     }
    ]
   },
@@ -8505,12 +8875,12 @@
    "home_team": "MIN",
    "spread_line": 7.0,
    "total_line": 42.5,
-   "away_moneyline": 254.0,
-   "home_moneyline": -314.0,
+   "away_moneyline": 265.0,
+   "home_moneyline": -328.0,
    "roof": "dome",
    "stadium_id": "MIN01",
-   "away_rest": 7,
-   "home_rest": 7,
+   "away_rest": 6,
+   "home_rest": 6,
    "away_score": null,
    "home_score": null,
    "line_history": [
@@ -8527,6 +8897,13 @@
      "total_line": 42.5,
      "away_moneyline": 254.0,
      "home_moneyline": -314.0
+    },
+    {
+     "time": "2026-12-25T11:35:15-05:00",
+     "spread_line": 7.0,
+     "total_line": 42.5,
+     "away_moneyline": 265.0,
+     "home_moneyline": -328.0
     }
    ]
   },
@@ -8538,10 +8915,10 @@
    "gametime": "13:00",
    "away_team": "ARI",
    "home_team": "NO",
-   "spread_line": 6.0,
+   "spread_line": 6.5,
    "total_line": 44.5,
-   "away_moneyline": 225.0,
-   "home_moneyline": -274.0,
+   "away_moneyline": 234.0,
+   "home_moneyline": -286.0,
    "roof": "dome",
    "stadium_id": "NOR00",
    "away_rest": 7,
@@ -8562,6 +8939,13 @@
      "total_line": 44.5,
      "away_moneyline": 225.0,
      "home_moneyline": -274.0
+    },
+    {
+     "time": "2026-12-25T11:35:15-05:00",
+     "spread_line": 6.5,
+     "total_line": 44.5,
+     "away_moneyline": 234.0,
+     "home_moneyline": -286.0
     }
    ]
   },
@@ -8575,8 +8959,8 @@
    "home_team": "PIT",
    "spread_line": -3.0,
    "total_line": 42.5,
-   "away_moneyline": -157.0,
-   "home_moneyline": 132.0,
+   "away_moneyline": -150.0,
+   "home_moneyline": 126.0,
    "roof": "outdoors",
    "stadium_id": "PIT00",
    "away_rest": 7,
@@ -8597,6 +8981,13 @@
      "total_line": 42.5,
      "away_moneyline": -157.0,
      "home_moneyline": 132.0
+    },
+    {
+     "time": "2026-12-25T11:35:15-05:00",
+     "spread_line": -3.0,
+     "total_line": 42.5,
+     "away_moneyline": -150.0,
+     "home_moneyline": 126.0
     }
    ]
   },
@@ -8610,8 +9001,8 @@
    "home_team": "BAL",
    "spread_line": 3.0,
    "total_line": 41.5,
-   "away_moneyline": 130.0,
-   "home_moneyline": -154.0,
+   "away_moneyline": 135.0,
+   "home_moneyline": -161.0,
    "roof": "outdoors",
    "stadium_id": "BAL00",
    "away_rest": 7,
@@ -8632,6 +9023,13 @@
      "total_line": 41.5,
      "away_moneyline": 130.0,
      "home_moneyline": -154.0
+    },
+    {
+     "time": "2026-12-25T11:35:15-05:00",
+     "spread_line": 3.0,
+     "total_line": 41.5,
+     "away_moneyline": 135.0,
+     "home_moneyline": -161.0
     }
    ]
   },
@@ -8644,9 +9042,9 @@
    "away_team": "LAC",
    "home_team": "MIA",
    "spread_line": -4.5,
-   "total_line": 41.5,
-   "away_moneyline": -210.0,
-   "home_moneyline": 175.0,
+   "total_line": 42.5,
+   "away_moneyline": -209.0,
+   "home_moneyline": 174.0,
    "roof": "outdoors",
    "stadium_id": "MIA00",
    "away_rest": 10,
@@ -8667,6 +9065,13 @@
      "total_line": 41.5,
      "away_moneyline": -210.0,
      "home_moneyline": 175.0
+    },
+    {
+     "time": "2026-12-25T11:35:15-05:00",
+     "spread_line": -4.5,
+     "total_line": 42.5,
+     "away_moneyline": -209.0,
+     "home_moneyline": 174.0
     }
    ]
   },
@@ -8678,10 +9083,10 @@
    "gametime": "13:00",
    "away_team": "NE",
    "home_team": "NYJ",
-   "spread_line": 2.5,
-   "total_line": 40.5,
-   "away_moneyline": 116.0,
-   "home_moneyline": -137.0,
+   "spread_line": 3.0,
+   "total_line": 41.5,
+   "away_moneyline": 126.0,
+   "home_moneyline": -149.0,
    "roof": "outdoors",
    "stadium_id": "NYC01",
    "away_rest": 6,
@@ -8702,6 +9107,13 @@
      "total_line": 40.5,
      "away_moneyline": 116.0,
      "home_moneyline": -137.0
+    },
+    {
+     "time": "2026-12-25T11:35:15-05:00",
+     "spread_line": 3.0,
+     "total_line": 41.5,
+     "away_moneyline": 126.0,
+     "home_moneyline": -149.0
     }
    ]
   },
@@ -8715,8 +9127,8 @@
    "home_team": "ATL",
    "spread_line": -3.0,
    "total_line": 42.5,
-   "away_moneyline": -150.0,
-   "home_moneyline": 126.0,
+   "away_moneyline": -152.0,
+   "home_moneyline": 129.0,
    "roof": null,
    "stadium_id": "ATL97",
    "away_rest": 7,
@@ -8737,6 +9149,13 @@
      "total_line": 42.5,
      "away_moneyline": -150.0,
      "home_moneyline": 126.0
+    },
+    {
+     "time": "2026-12-25T11:35:15-05:00",
+     "spread_line": -3.0,
+     "total_line": 42.5,
+     "away_moneyline": -152.0,
+     "home_moneyline": 129.0
     }
    ]
   },
@@ -8750,8 +9169,8 @@
    "home_team": "LV",
    "spread_line": 3.0,
    "total_line": 51.5,
-   "away_moneyline": 129.0,
-   "home_moneyline": -153.0,
+   "away_moneyline": 130.0,
+   "home_moneyline": -154.0,
    "roof": "dome",
    "stadium_id": "VEG00",
    "away_rest": 7,
@@ -8772,6 +9191,13 @@
      "total_line": 51.5,
      "away_moneyline": 129.0,
      "home_moneyline": -153.0
+    },
+    {
+     "time": "2026-12-25T11:35:15-05:00",
+     "spread_line": 3.0,
+     "total_line": 51.5,
+     "away_moneyline": 130.0,
+     "home_moneyline": -154.0
     }
    ]
   },
@@ -8784,9 +9210,9 @@
    "away_team": "SF",
    "home_team": "KC",
    "spread_line": -3.0,
-   "total_line": 46.5,
-   "away_moneyline": -182.0,
-   "home_moneyline": 152.0,
+   "total_line": 47.5,
+   "away_moneyline": -177.0,
+   "home_moneyline": 149.0,
    "roof": "outdoors",
    "stadium_id": "KAN00",
    "away_rest": 10,
@@ -8807,6 +9233,13 @@
      "total_line": 46.5,
      "away_moneyline": -182.0,
      "home_moneyline": 152.0
+    },
+    {
+     "time": "2026-12-25T11:35:15-05:00",
+     "spread_line": -3.0,
+     "total_line": 47.5,
+     "away_moneyline": -177.0,
+     "home_moneyline": 149.0
     }
    ]
   },
@@ -8820,7 +9253,7 @@
    "home_team": "DAL",
    "spread_line": -3.5,
    "total_line": 54.5,
-   "away_moneyline": -205.0,
+   "away_moneyline": -204.0,
    "home_moneyline": 171.0,
    "roof": null,
    "stadium_id": "DAL00",
@@ -8842,6 +9275,13 @@
      "total_line": 54.5,
      "away_moneyline": -205.0,
      "home_moneyline": 171.0
+    },
+    {
+     "time": "2026-12-25T11:35:15-05:00",
+     "spread_line": -3.5,
+     "total_line": 54.5,
+     "away_moneyline": -204.0,
+     "home_moneyline": 171.0
     }
    ]
   },
@@ -8853,10 +9293,10 @@
    "gametime": "20:15",
    "away_team": "NYG",
    "home_team": "DET",
-   "spread_line": 5.5,
+   "spread_line": 6.0,
    "total_line": 50.5,
-   "away_moneyline": 214.0,
-   "home_moneyline": -260.0,
+   "away_moneyline": 225.0,
+   "home_moneyline": -274.0,
    "roof": "dome",
    "stadium_id": "DET00",
    "away_rest": 8,
@@ -8877,6 +9317,13 @@
      "total_line": 50.5,
      "away_moneyline": 214.0,
      "home_moneyline": -260.0
+    },
+    {
+     "time": "2026-12-25T11:35:15-05:00",
+     "spread_line": 6.0,
+     "total_line": 50.5,
+     "away_moneyline": 225.0,
+     "home_moneyline": -274.0
     }
    ]
   }
